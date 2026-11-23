@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InferMatrix深圳开发组 · 贡献周报 · 2026-11-23</title>
+<style>
+  :root {
+    --ink: #1a2233; --ink-soft: #5a6478; --line: #e5e9f2; --bg: #f4f6fb; --card: #ffffff;
+    --accent: #4f46e5; --accent-soft: #eef0fe;
+    --green: #0a8a4a; --green-bg: #e5f6ec; --red: #c23b3b; --red-bg: #fdecec;
+    --amber: #9a6700; --amber-bg: #fff3d6; --blue: #175fb0; --blue-bg: #e6f0fb;
+    --violet: #6d28d9; --violet-bg: #f1e9fe; --gray-bg: #eef1f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.65; padding: 40px 20px 60px; }
+  .page { max-width: 1060px; margin: 0 auto; }
+  header.hero { background: linear-gradient(135deg, #3730a3 0%, #4f46e5 55%, #6d28d9 100%); color: #fff;
+    border-radius: 16px; padding: 34px 38px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(79, 70, 229, .25); }
+  header.hero h1 { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+  header.hero .sub { margin-top: 8px; font-size: 14px; opacity: .92; }
+  header.hero .meta { margin-top: 14px; font-size: 12.5px; opacity: .75; }
+  header.hero .meta span { margin-right: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat { background: var(--card); border-radius: 12px; padding: 18px 20px; border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(26, 34, 51, .05); }
+  .stat .num { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+  .stat .lbl { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .stat .num small { font-size: 15px; font-weight: 600; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px;
+    margin-bottom: 22px; box-shadow: 0 2px 10px rgba(26,34,51,.04); }
+  h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h2 .tag { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 12px; }
+  .h3 { font-size: 15px; font-weight: 700; margin: 20px 0 10px; }
+  .h3:first-of-type { margin-top: 0; }
+  .sec-desc { font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12.5px; color: var(--ink-soft); font-weight: 600; text-transform: uppercase;
+    letter-spacing: .4px; padding: 10px 12px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafbfe; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .pr-title { font-weight: 600; }
+  .pr-id { color: var(--ink-soft); font-weight: 500; margin-right: 6px; }
+  .member { font-weight: 600; white-space: nowrap; }
+  .codeadd { color: var(--green); font-weight: 700; font-family: Consolas, "Courier New", monospace; }
+  .codedel { color: var(--red); font-weight: 700; font-family: Consolas, "Courier New", monospace; }
+  .muted { color: var(--ink-soft); font-size: 12.5px; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 6px; padding: 2px 10px;
+    letter-spacing: .3px; white-space: nowrap; }
+  .b-open { color: var(--green); background: var(--green-bg); }
+  .b-draft { color: var(--amber); background: var(--amber-bg); }
+  .b-merged { color: var(--violet); background: var(--violet-bg); }
+  .b-closed { color: var(--ink-soft); background: var(--gray-bg); }
+  .b-perf { color: var(--blue); background: var(--blue-bg); }
+  .b-idle { color: var(--ink-soft); background: var(--gray-bg); }
+  .b-active { color: var(--accent); background: var(--accent-soft); }
+  .cmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cmt-card { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .cmt-card .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .cmt-card .who { font-weight: 700; }
+  .cmt-card .count { font-size: 20px; font-weight: 800; color: var(--accent); }
+  .cmt-card ul { margin-left: 18px; font-size: 13.5px; }
+  .cmt-card li { margin-bottom: 6px; }
+  .k { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }
+  .k1 { color: var(--blue); background: var(--blue-bg); }
+  .k2 { color: var(--accent); background: var(--accent-soft); }
+  .k3 { color: var(--amber); background: var(--amber-bg); }
+  .rules { background: var(--accent-soft); border-radius: 8px; padding: 8px 14px; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 14px; }
+  .rules b { color: var(--accent); }
+  .score { font-weight: 800; color: var(--accent); font-size: 17px; }
+  .pr-pre { color: var(--amber); }
+  .pr-pre sup { font-weight: 700; }
+  .idle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .idle-card { border: 1px dashed #cdd4e2; border-radius: 10px; padding: 16px 18px; }
+  .idle-card .who { font-weight: 700; margin-bottom: 6px; }
+  .idle-card p { font-size: 13px; color: var(--ink-soft); }
+  .method { font-size: 13px; color: var(--ink-soft); }
+  .method li { margin-bottom: 6px; margin-left: 18px; }
+  footer { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } .cmt-grid, .idle-grid { grid-template-columns: 1fr; } section { padding: 20px 18px; } .table-wrap { overflow-x: auto; } }
+  @media print { body { background: #fff; padding: 0; } section, .stat, header.hero { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <h1>InferMatrix深圳开发组贡献周报</h1>
+    <div class="sub">仓库：vllm-project/vllm-omni ｜ 统计窗口：北京时间 2026-11-16 08:00 – 2026-11-23 08:00（滚动 168 小时）</div>
+    <div class="meta">
+      <span>扫描时间：2026-11-23 08:00（北京时间）</span>
+      <span>成员：9 人（ShengDev、BLANKETusers、psv666、zengchuang-hw、amy-why-3459、Bounty-hunter、y-null、Dong1017、wangqiankun13）</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">87</div><div class="lbl">提交 PR</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">提交 Issue</div></div>
+    <div class="stat"><div class="num">494</div><div class="lbl">评论总数</div></div>
+    <div class="stat"><div class="num">+28044 <small>/ −11388</small></div><div class="lbl">新增 / 删除代码行</div></div>
+    <div class="stat"><div class="num">9 <small>/ 9</small></div><div class="lbl">窗口内活跃成员</div></div>
+  </div>
+
+  <section>
+    <h2>成员总览</h2>
+    <div class="rules"><b>评分规格</b>：合入 PR（≥500 行）5 分/个 ｜ 合入 PR（&lt;500 行）3 分/个 ｜ 新增 PR 2 分/个 ｜ Issue 1 分/个 ｜ Comment 1 分/条（行数 = 新增 + 删除合计）</div>
+    <div class="sec-desc">按窗口内活动量汇总（PR / Issue / 评论）；「代码量」为该成员窗口内所有 PR 的新增 / 删除行数合计；成员按得分从高到低排序。「PR 编号」列含"新增"与"合入"两组，<span class="pr-pre">#N<sup>↑</sup></span> 表示窗口开启前创建、本周内合入。</div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>成员</th><th>得分</th><th>PR</th><th>PR 编号</th><th>代码量</th><th>Issue</th><th>Issue 编号</th><th>评论</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td class="member">amy-why-3459</td><td><span class="score">315</span><br><span class="muted">合入≥500行 ×10 · 合入<500行 ×11 · 新增PR ×21 · Issue ×2 · 评论 ×188</span></td><td>21</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank">#10902</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">#10890</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank">#10889</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10888" target="_blank">#10888</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10887" target="_blank">#10887</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">#10886</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10875" target="_blank">#10875</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10873" target="_blank">#10873</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10849" target="_blank">#10849</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10800" target="_blank">#10800</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank">#10795</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">#10792</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10773" target="_blank">#10773</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10750" target="_blank">#10750</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10728" target="_blank">#10728</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10721" target="_blank">#10721</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10709" target="_blank">#10709</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10544" target="_blank">#10544</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10503" target="_blank">#10503</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">#10461</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">#10439</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank" class="">#10902</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank" class="">#10890</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank" class="">#10889</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10888" target="_blank" class="">#10888</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10887" target="_blank" class="">#10887</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank" class="">#10886</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10875" target="_blank" class="">#10875</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10873" target="_blank" class="">#10873</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10849" target="_blank" class="">#10849</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10800" target="_blank" class="">#10800</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank" class="">#10795</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank" class="">#10792</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10773" target="_blank" class="">#10773</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10750" target="_blank" class="">#10750</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10721" target="_blank" class="">#10721</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10709" target="_blank" class="">#10709</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10503" target="_blank" class="">#10503</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank" class="">#10461</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10331" target="_blank" class="pr-pre">#10331<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10184" target="_blank" class="pr-pre">#10184<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9068" target="_blank" class="pr-pre">#9068<sup>↑</sup></a></td><td><span class="codeadd">+9001</span> <span class="codedel">−8472</span></td><td>2</td><td><a href="https://github.com/vllm-project/vllm-omni/issues/10954" target="_blank">#10954</a>、<a href="https://github.com/vllm-project/vllm-omni/issues/10953" target="_blank">#10953</a></td><td>188</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">Dong1017</td><td><span class="score">146</span><br><span class="muted">合入≥500行 ×1 · 合入<500行 ×16 · 新增PR ×12 · Issue ×1 · 评论 ×68</span></td><td>12</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10853" target="_blank">#10853</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10810" target="_blank">#10810</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10805" target="_blank">#10805</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10790" target="_blank">#10790</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10789" target="_blank">#10789</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10776" target="_blank">#10776</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10715" target="_blank">#10715</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10702" target="_blank">#10702</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10633" target="_blank">#10633</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank">#10581</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10523" target="_blank">#10523</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10433" target="_blank">#10433</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10853" target="_blank" class="">#10853</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10810" target="_blank" class="">#10810</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10805" target="_blank" class="">#10805</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10789" target="_blank" class="">#10789</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10776" target="_blank" class="">#10776</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10715" target="_blank" class="">#10715</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10702" target="_blank" class="">#10702</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10633" target="_blank" class="">#10633</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank" class="">#10581</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10523" target="_blank" class="">#10523</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10433" target="_blank" class="">#10433</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10074" target="_blank" class="pr-pre">#10074<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9957" target="_blank" class="pr-pre">#9957<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9955" target="_blank" class="pr-pre">#9955<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9894" target="_blank" class="pr-pre">#9894<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9891" target="_blank" class="pr-pre">#9891<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/8738" target="_blank" class="pr-pre">#8738<sup>↑</sup></a></td><td><span class="codeadd">+1659</span> <span class="codedel">−122</span></td><td>1</td><td><a href="https://github.com/vllm-project/vllm-omni/issues/10580" target="_blank">#10580</a></td><td>68</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">psv666</td><td><span class="score">111</span><br><span class="muted">合入≥500行 ×3 · 合入<500行 ×8 · 新增PR ×11 · 评论 ×50</span></td><td>11</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">#10808</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10725" target="_blank">#10725</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10711" target="_blank">#10711</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10701" target="_blank">#10701</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10700" target="_blank">#10700</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10696" target="_blank">#10696</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank">#10631</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank">#10626</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10539" target="_blank">#10539</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10499" target="_blank">#10499</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10455" target="_blank">#10455</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank" class="">#10808</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10701" target="_blank" class="">#10701</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10700" target="_blank" class="">#10700</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10696" target="_blank" class="">#10696</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank" class="">#10631</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank" class="">#10626</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10539" target="_blank" class="">#10539</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10499" target="_blank" class="">#10499</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10455" target="_blank" class="">#10455</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10152" target="_blank" class="pr-pre">#10152<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/9960" target="_blank" class="pr-pre">#9960<sup>↑</sup></a></td><td><span class="codeadd">+1612</span> <span class="codedel">−87</span></td><td>0</td><td>—</td><td>50</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">y-null</td><td><span class="score">110</span><br><span class="muted">合入≥500行 ×1 · 合入<500行 ×8 · 新增PR ×13 · 评论 ×55</span></td><td>13</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10866" target="_blank">#10866</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10751" target="_blank">#10751</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10743" target="_blank">#10743</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank">#10738</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank">#10714</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10706" target="_blank">#10706</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank">#10647</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10595" target="_blank">#10595</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10550" target="_blank">#10550</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">#10546</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10443" target="_blank">#10443</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10435" target="_blank">#10435</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10434" target="_blank">#10434</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10866" target="_blank" class="">#10866</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10751" target="_blank" class="">#10751</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10743" target="_blank" class="">#10743</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank" class="">#10738</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank" class="">#10714</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10706" target="_blank" class="">#10706</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank" class="">#10647</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank" class="">#10546</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10435" target="_blank" class="">#10435</a></td><td><span class="codeadd">+8815</span> <span class="codedel">−949</span></td><td>0</td><td>—</td><td>55</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">ShengDev</td><td><span class="score">100</span><br><span class="muted">合入≥500行 ×1 · 合入<500行 ×10 · 新增PR ×11 · Issue ×1 · 评论 ×42</span></td><td>11</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10807" target="_blank">#10807</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10771" target="_blank">#10771</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10744" target="_blank">#10744</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10737" target="_blank">#10737</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10629" target="_blank">#10629</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10620" target="_blank">#10620</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10619" target="_blank">#10619</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10524" target="_blank">#10524</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank">#10509</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10495" target="_blank">#10495</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank">#10440</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10807" target="_blank" class="">#10807</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10771" target="_blank" class="">#10771</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10744" target="_blank" class="">#10744</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10737" target="_blank" class="">#10737</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10629" target="_blank" class="">#10629</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10620" target="_blank" class="">#10620</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10619" target="_blank" class="">#10619</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank" class="">#10509</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank" class="">#10440</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10176" target="_blank" class="pr-pre">#10176<sup>↑</sup></a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10049" target="_blank" class="pr-pre">#10049<sup>↑</sup></a></td><td><span class="codeadd">+1185</span> <span class="codedel">−669</span></td><td>1</td><td><a href="https://github.com/vllm-project/vllm-omni/issues/10548" target="_blank">#10548</a></td><td>42</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">Bounty-hunter</td><td><span class="score">71</span><br><span class="muted">合入≥500行 ×3 · 合入<500行 ×2 · 新增PR ×7 · Issue ×3 · 评论 ×33</span></td><td>7</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10811" target="_blank">#10811</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10796" target="_blank">#10796</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10794" target="_blank">#10794</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10793" target="_blank">#10793</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10740" target="_blank">#10740</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10727" target="_blank">#10727</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10716" target="_blank">#10716</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10796" target="_blank" class="">#10796</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10793" target="_blank" class="">#10793</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10740" target="_blank" class="">#10740</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10727" target="_blank" class="">#10727</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10092" target="_blank" class="pr-pre">#10092<sup>↑</sup></a></td><td><span class="codeadd">+2796</span> <span class="codedel">−576</span></td><td>3</td><td><a href="https://github.com/vllm-project/vllm-omni/issues/10453" target="_blank">#10453</a>、<a href="https://github.com/vllm-project/vllm-omni/issues/10448" target="_blank">#10448</a>、<a href="https://github.com/vllm-project/vllm-omni/issues/10446" target="_blank">#10446</a></td><td>33</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">BLANKETusers</td><td><span class="score">59</span><br><span class="muted">合入≥500行 ×2 · 合入<500行 ×1 · 新增PR ×5 · Issue ×3 · 评论 ×33</span></td><td>5</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10920" target="_blank">#10920</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10815" target="_blank">#10815</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10802" target="_blank">#10802</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10797" target="_blank">#10797</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">#10692</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10815" target="_blank" class="">#10815</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10797" target="_blank" class="">#10797</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank" class="">#10692</a></td><td><span class="codeadd">+1570</span> <span class="codedel">−246</span></td><td>3</td><td><a href="https://github.com/vllm-project/vllm-omni/issues/10798" target="_blank">#10798</a>、<a href="https://github.com/vllm-project/vllm-omni/issues/10541" target="_blank">#10541</a>、<a href="https://github.com/vllm-project/vllm-omni/issues/10537" target="_blank">#10537</a></td><td>33</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">zengchuang-hw</td><td><span class="score">32</span><br><span class="muted">合入<500行 ×4 · 新增PR ×4 · 评论 ×12</span></td><td>4</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10775" target="_blank">#10775</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10756" target="_blank">#10756</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank">#10669</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10420" target="_blank">#10420</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10775" target="_blank" class="">#10775</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10756" target="_blank" class="">#10756</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank" class="">#10669</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10377" target="_blank" class="pr-pre">#10377<sup>↑</sup></a></td><td><span class="codeadd">+1037</span> <span class="codedel">−152</span></td><td>0</td><td>—</td><td>12</td><td><span class="badge b-active">活跃</span></td></tr>
+        <tr><td class="member">wangqiankun13</td><td><span class="score">25</span><br><span class="muted">合入<500行 ×2 · 新增PR ×3 · 评论 ×13</span></td><td>3</td><td><span class="muted">新增</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10804" target="_blank">#10804</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10451" target="_blank">#10451</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10431" target="_blank">#10431</a><br><span class="muted">合入</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10804" target="_blank" class="">#10804</a>、<a href="https://github.com/vllm-project/vllm-omni/pull/10451" target="_blank" class="">#10451</a></td><td><span class="codeadd">+369</span> <span class="codedel">−115</span></td><td>0</td><td>—</td><td>13</td><td><span class="badge b-active">活跃</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>PR 明细 <span class="tag">新增 87 个 · 合入 83 个</span></h2>
+    <div class="sec-desc">「新增 PR」＝ 窗口内新提交；「合入 PR」＝ 窗口内被合并（含窗口开启前创建、窗口内合入的）。Open 时长以扫描时刻（北京时间 2026-11-23 08:00）为基准。</div>
+    <h3 class="h3">合入 PR（83 个，含 15 个窗口前创建）</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>PR</th><th>作者</th><th>代码量</th><th>合并时间</th><th>从提交到合入</th></tr></thead>
+      <tbody><tr>
+          <td class="pr-title"><span class="pr-id">#10377</span><a href="https://github.com/vllm-project/vllm-omni/pull/10377" target="_blank">[Bugfix] Load MOSS-TTS checkpoint processors without AutoProcessor</a><br><span class="muted">5 文件 · 3 commit · 2026-11-14 21:22 提交 · 窗口前创建</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+79</span> <span class="codedel">−42</span></td>
+          <td>2026-11-16 09:13 合并</td>
+          <td>历时 ≈ 35.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10331</span><a href="https://github.com/vllm-project/vllm-omni/pull/10331" target="_blank">[Model] MiniCPM-o 4.5 Seed-TTS runtime and deployment optimizations</a><br><span class="muted">36 文件 · 12 commit · 2026-11-13 23:54 提交 · 窗口前创建</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1211</span> <span class="codedel">−134</span></td>
+          <td>2026-11-16 11:30 合并</td>
+          <td>历时 ≈ 2 天 12 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9068</span><a href="https://github.com/vllm-project/vllm-omni/pull/9068" target="_blank">[Hardware][Ascend] Optimize Qwen3-TTS codec and predictor inference</a><br><span class="muted">33 文件 · 24 commit · 2026-10-19 09:18 提交 · 窗口前创建</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+2200</span> <span class="codedel">−176</span></td>
+          <td>2026-11-16 14:34 合并</td>
+          <td>历时 ≈ 28 天 5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9960</span><a href="https://github.com/vllm-project/vllm-omni/pull/9960" target="_blank">[Model] Add replaceable Qwen3-Omni duplex history policies</a><br><span class="muted">54 文件 · 27 commit · 2026-11-06 14:18 提交 · 窗口前创建</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+7286</span> <span class="codedel">−488</span></td>
+          <td>2026-11-16 14:56 合并</td>
+          <td>历时 ≈ 10 天 1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10184</span><a href="https://github.com/vllm-project/vllm-omni/pull/10184" target="_blank">[Hardware][Ascend] Enable MiniMax-H3-Image VAE graph execution by default</a><br><span class="muted">20 文件 · 7 commit · 2026-11-11 19:28 提交 · 窗口前创建</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1286</span> <span class="codedel">−11</span></td>
+          <td>2026-11-16 15:02 合并</td>
+          <td>历时 ≈ 4 天 20 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10176</span><a href="https://github.com/vllm-project/vllm-omni/pull/10176" target="_blank">[Bugfix] Retry OmniServer start on EADDRINUSE</a><br><span class="muted">2 文件 · 2 commit · 2026-11-11 17:37 提交 · 窗口前创建</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+148</span> <span class="codedel">−0</span></td>
+          <td>2026-11-16 17:54 合并</td>
+          <td>历时 ≈ 5 天 0 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10435</span><a href="https://github.com/vllm-project/vllm-omni/pull/10435" target="_blank">[Bugfix][Ascend] Restore MiniCPM-o MRv2 FULL graphs and two-card Nightly</a><br><span class="muted">5 文件 · 5 commit · 2026-11-16 12:52 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+46</span> <span class="codedel">−9</span></td>
+          <td>2026-11-16 18:21 合并</td>
+          <td>历时 ≈ 5.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10455</span><a href="https://github.com/vllm-project/vllm-omni/pull/10455" target="_blank">[CI/Build] Fix Qwen duplex history policy coverage</a><br><span class="muted">2 文件 · 3 commit · 2026-11-16 18:52 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+70</span> <span class="codedel">−12</span></td>
+          <td>2026-11-16 21:11 合并</td>
+          <td>历时 ≈ 2.3 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10074</span><a href="https://github.com/vllm-project/vllm-omni/pull/10074" target="_blank">[MiniMax-H3] Select model runner v2 for the encoder stage</a><br><span class="muted">8 文件 · 10 commit · 2026-11-09 23:06 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+321</span> <span class="codedel">−5</span></td>
+          <td>2026-11-16 21:24 合并</td>
+          <td>历时 ≈ 6 天 22 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9955</span><a href="https://github.com/vllm-project/vllm-omni/pull/9955" target="_blank">[Doc] Record Ref2VA RainFusion points for 86 GB 950PR</a><br><span class="muted">1 文件 · 5 commit · 2026-11-06 11:54 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+54</span> <span class="codedel">−0</span></td>
+          <td>2026-11-16 22:28 合并</td>
+          <td>历时 ≈ 10 天 11 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#8738</span><a href="https://github.com/vllm-project/vllm-omni/pull/8738" target="_blank">[Perf][Sana-WM] Add opt-in compiled camera-prep leaf optimization</a><br><span class="muted">5 文件 · 5 commit · 2026-10-10 22:14 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+565</span> <span class="codedel">−1</span></td>
+          <td>2026-11-16 23:01 合并</td>
+          <td>历时 ≈ 37 天 1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10451</span><a href="https://github.com/vllm-project/vllm-omni/pull/10451" target="_blank">[Bugfix][Qwen-Image-Edit] Initialize the text encoder on CPU</a><br><span class="muted">3 文件 · 2 commit · 2026-11-16 17:29 提交</span></td>
+          <td class="member">wangqiankun13</td>
+          <td><span class="codeadd">+81</span> <span class="codedel">−7</span></td>
+          <td>2026-11-17 03:07 合并</td>
+          <td>历时 ≈ 9.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10049</span><a href="https://github.com/vllm-project/vllm-omni/pull/10049" target="_blank">[Diffusion] Add request-path CHUNK_READY realtime video output</a><br><span class="muted">36 文件 · 8 commit · 2026-11-09 13:18 提交 · 窗口前创建</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+3588</span> <span class="codedel">−840</span></td>
+          <td>2026-11-17 13:23 合并</td>
+          <td>历时 ≈ 8 天 0 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10499</span><a href="https://github.com/vllm-project/vllm-omni/pull/10499" target="_blank">[Bugfix] Restore Qwen3-Omni Talker FULL CUDA graphs</a><br><span class="muted">3 文件 · 4 commit · 2026-11-17 11:46 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+59</span> <span class="codedel">−2</span></td>
+          <td>2026-11-17 13:50 合并</td>
+          <td>历时 ≈ 2.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10503</span><a href="https://github.com/vllm-project/vllm-omni/pull/10503" target="_blank">[Bugfix] Restore Qwen3-TTS MRv2 FULL graph replay</a><br><span class="muted">5 文件 · 2 commit · 2026-11-17 12:17 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+107</span> <span class="codedel">−8</span></td>
+          <td>2026-11-17 14:24 合并</td>
+          <td>历时 ≈ 2.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10523</span><a href="https://github.com/vllm-project/vllm-omni/pull/10523" target="_blank">[CI/Build] Re-import DFX diffusion runner without a stale package attribute</a><br><span class="muted">1 文件 · 2 commit · 2026-11-17 15:33 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+21</span> <span class="codedel">−3</span></td>
+          <td>2026-11-17 17:10 合并</td>
+          <td>历时 ≈ 1.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10539</span><a href="https://github.com/vllm-project/vllm-omni/pull/10539" target="_blank">[Bugfix] Preserve multimodal payloads across stage-0 replicas</a><br><span class="muted">5 文件 · 4 commit · 2026-11-17 17:28 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+183</span> <span class="codedel">−3</span></td>
+          <td>2026-11-17 20:56 合并</td>
+          <td>历时 ≈ 3.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10581</span><a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank">[Bugfix] Guard MiniCPM-o flow encoder graph capture against cyclic GC</a><br><span class="muted">3 文件 · 4 commit · 2026-11-18 08:01 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+83</span> <span class="codedel">−7</span></td>
+          <td>2026-11-18 14:41 合并</td>
+          <td>历时 ≈ 6.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10440</span><a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank">[Bugfix] Prevent diffusion worker orphans during startup</a><br><span class="muted">6 文件 · 7 commit · 2026-11-16 14:10 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+36</span> <span class="codedel">−15</span></td>
+          <td>2026-11-18 15:38 合并</td>
+          <td>历时 ≈ 2 天 2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10509</span><a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank">[CI/Build] Align Wan I2V reference prompt cleaning with Omni</a><br><span class="muted">1 文件 · 7 commit · 2026-11-17 12:56 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+8</span> <span class="codedel">−4</span></td>
+          <td>2026-11-18 16:52 合并</td>
+          <td>历时 ≈ 27.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10619</span><a href="https://github.com/vllm-project/vllm-omni/pull/10619" target="_blank">[Bugfix] Backport diffusion worker startup orphan fix to v0.34.0</a><br><span class="muted">6 文件 · 1 commit · 2026-11-18 15:48 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+36</span> <span class="codedel">−15</span></td>
+          <td>2026-11-18 16:59 合并</td>
+          <td>历时 ≈ 1.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10546</span><a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">[Bugfix] Recover truncated last-scene answers in MiniCPM duplex e2e via input-tail replay</a><br><span class="muted">12 文件 · 11 commit · 2026-11-17 20:21 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+407</span> <span class="codedel">−15</span></td>
+          <td>2026-11-18 20:57 合并</td>
+          <td>历时 ≈ 24.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10620</span><a href="https://github.com/vllm-project/vllm-omni/pull/10620" target="_blank">[CI/Build] Backport Wan I2V reference prompt alignment to v0.34.0</a><br><span class="muted">1 文件 · 1 commit · 2026-11-18 16:01 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+8</span> <span class="codedel">−4</span></td>
+          <td>2026-11-18 22:12 合并</td>
+          <td>历时 ≈ 6.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10633</span><a href="https://github.com/vllm-project/vllm-omni/pull/10633" target="_blank">[Bugfix][test]: accept both staged-write representations in rope shim test</a><br><span class="muted">1 文件 · 2 commit · 2026-11-18 18:34 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+7</span> <span class="codedel">−1</span></td>
+          <td>2026-11-19 11:38 合并</td>
+          <td>历时 ≈ 17.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10092</span><a href="https://github.com/vllm-project/vllm-omni/pull/10092" target="_blank">[Bugfix] Preserve HunyuanImage3 sampling constraints on MR2</a><br><span class="muted">9 文件 · 1 commit · 2026-11-10 11:04 提交 · 窗口前创建</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+322</span> <span class="codedel">−371</span></td>
+          <td>2026-11-19 13:44 合并</td>
+          <td>历时 ≈ 9 天 3 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10709</span><a href="https://github.com/vllm-project/vllm-omni/pull/10709" target="_blank">[Bugfix] Backport TTS synthesis error handling to v0.34.0 (#9693)</a><br><span class="muted">4 文件 · 4 commit · 2026-11-19 13:43 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+101</span> <span class="codedel">−18</span></td>
+          <td>2026-11-19 15:36 合并</td>
+          <td>历时 ≈ 1.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10696</span><a href="https://github.com/vllm-project/vllm-omni/pull/10696" target="_blank">[Hardware][Ascend] Backport Qwen3-Omni text-only latency fix to v0.34.0</a><br><span class="muted">3 文件 · 6 commit · 2026-11-19 11:19 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+132</span> <span class="codedel">−3</span></td>
+          <td>2026-11-19 16:29 合并</td>
+          <td>历时 ≈ 5.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10700</span><a href="https://github.com/vllm-project/vllm-omni/pull/10700" target="_blank">[CI/Build] Allow Qwen3-Omni LoRA test more startup time</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 11:56 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+3</span> <span class="codedel">−0</span></td>
+          <td>2026-11-19 17:57 合并</td>
+          <td>历时 ≈ 6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9957</span><a href="https://github.com/vllm-project/vllm-omni/pull/9957" target="_blank">[Bugfix][NPU] Fall back to pageable memory when pinned host allocation fails</a><br><span class="muted">2 文件 · 11 commit · 2026-11-06 12:45 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+115</span> <span class="codedel">−7</span></td>
+          <td>2026-11-19 19:04 合并</td>
+          <td>历时 ≈ 13 天 6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10692</span><a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">[Bugfix] Fix full-payload accumulation across preemption and aborts</a><br><span class="muted">15 文件 · 6 commit · 2026-11-19 10:34 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+640</span> <span class="codedel">−24</span></td>
+          <td>2026-11-19 19:12 合并</td>
+          <td>历时 ≈ 8.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10626</span><a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank">[Bugfix] Fail serving benchmarks early on VAD and warmup errors</a><br><span class="muted">10 文件 · 4 commit · 2026-11-18 17:06 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+454</span> <span class="codedel">−26</span></td>
+          <td>2026-11-19 19:13 合并</td>
+          <td>历时 ≈ 26.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10433</span><a href="https://github.com/vllm-project/vllm-omni/pull/10433" target="_blank">[Cherry-pick] [Bugfix] Clean request artifacts on pre-registration rejection</a><br><span class="muted">3 文件 · 1 commit · 2026-11-16 11:56 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+56</span> <span class="codedel">−8</span></td>
+          <td>2026-11-19 19:21 合并</td>
+          <td>历时 ≈ 3 天 7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10714</span><a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank">[Bugfix] Clear completed duplex playback on barge-in</a><br><span class="muted">5 文件 · 3 commit · 2026-11-19 15:02 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+192</span> <span class="codedel">−9</span></td>
+          <td>2026-11-19 19:30 合并</td>
+          <td>历时 ≈ 4.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10737</span><a href="https://github.com/vllm-project/vllm-omni/pull/10737" target="_blank">[Bugfix][FLUX.2] Reject output sizes that produce empty latent grids</a><br><span class="muted">4 文件 · 1 commit · 2026-11-19 18:13 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+52</span> <span class="codedel">−17</span></td>
+          <td>2026-11-19 20:18 合并</td>
+          <td>历时 ≈ 2.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10631</span><a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank">[Hardware][Ascend] Skip Qwen3-Omni Talker payloads for text-only batches</a><br><span class="muted">3 文件 · 6 commit · 2026-11-18 18:23 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+132</span> <span class="codedel">−3</span></td>
+          <td>2026-11-19 20:27 合并</td>
+          <td>历时 ≈ 26.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10706</span><a href="https://github.com/vllm-project/vllm-omni/pull/10706" target="_blank">[Bugfix] Fix completed duplex playback interruption on v0.34.0</a><br><span class="muted">5 文件 · 3 commit · 2026-11-19 12:54 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+186</span> <span class="codedel">−9</span></td>
+          <td>2026-11-19 20:30 合并</td>
+          <td>历时 ≈ 7.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10702</span><a href="https://github.com/vllm-project/vllm-omni/pull/10702" target="_blank">[Cherry-pick][Bugfix][test]: accept both staged-write representations in rope shim test</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 12:13 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+7</span> <span class="codedel">−1</span></td>
+          <td>2026-11-19 20:41 合并</td>
+          <td>历时 ≈ 8.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10715</span><a href="https://github.com/vllm-project/vllm-omni/pull/10715" target="_blank">[CI][bugfix] Use latest MiniMax-H3 revision in quantization quality test</a><br><span class="muted">1 文件 · 4 commit · 2026-11-19 15:11 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+1</span> <span class="codedel">−4</span></td>
+          <td>2026-11-19 21:37 合并</td>
+          <td>历时 ≈ 6.4 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10701</span><a href="https://github.com/vllm-project/vllm-omni/pull/10701" target="_blank">[CI/Build] Backport Qwen3-Omni LoRA test startup timeout to v0.34.0</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 11:57 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+3</span> <span class="codedel">−0</span></td>
+          <td>2026-11-19 21:38 合并</td>
+          <td>历时 ≈ 9.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10721</span><a href="https://github.com/vllm-project/vllm-omni/pull/10721" target="_blank">[Bugfix] Restore MRv2 transport across audio pipelines</a><br><span class="muted">40 文件 · 8 commit · 2026-11-19 16:13 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+517</span> <span class="codedel">−76</span></td>
+          <td>2026-11-19 21:57 合并</td>
+          <td>历时 ≈ 5.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10750</span><a href="https://github.com/vllm-project/vllm-omni/pull/10750" target="_blank">[Bugfix][v0.34.0] Backport MRv2 audio transport fixes (#10721)</a><br><span class="muted">40 文件 · 1 commit · 2026-11-19 22:11 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+517</span> <span class="codedel">−76</span></td>
+          <td>2026-11-19 23:15 合并</td>
+          <td>历时 ≈ 1.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10629</span><a href="https://github.com/vllm-project/vllm-omni/pull/10629" target="_blank">[Bugfix][NPU] Forward the profiler stack flag</a><br><span class="muted">1 文件 · 2 commit · 2026-11-18 17:43 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+2</span> <span class="codedel">−4</span></td>
+          <td>2026-11-20 00:33 合并</td>
+          <td>历时 ≈ 30.8 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10669</span><a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank">[Bugfix] Reduce silent collapses in Drama 3 speech generation</a><br><span class="muted">17 文件 · 6 commit · 2026-11-18 23:44 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+320</span> <span class="codedel">−70</span></td>
+          <td>2026-11-20 00:47 合并</td>
+          <td>历时 ≈ 25.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10743</span><a href="https://github.com/vllm-project/vllm-omni/pull/10743" target="_blank">[Bugfix] Preserve MiniCPM-o duplex turn decisions and replay bounds</a><br><span class="muted">10 文件 · 2 commit · 2026-11-19 20:17 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+256</span> <span class="codedel">−58</span></td>
+          <td>2026-11-20 04:13 合并</td>
+          <td>历时 ≈ 7.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10727</span><a href="https://github.com/vllm-project/vllm-omni/pull/10727" target="_blank">[CI/Build] Preserve OmniServer stderr after readiness</a><br><span class="muted">3 文件 · 1 commit · 2026-11-19 16:50 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+94</span> <span class="codedel">−4</span></td>
+          <td>2026-11-20 04:14 合并</td>
+          <td>历时 ≈ 11.4 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10751</span><a href="https://github.com/vllm-project/vllm-omni/pull/10751" target="_blank">[Bugfix][VoxCPM2] Backport edge digit pronunciation fixes to v0.34.0</a><br><span class="muted">5 文件 · 1 commit · 2026-11-19 22:18 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+380</span> <span class="codedel">−1</span></td>
+          <td>2026-11-20 09:20 合并</td>
+          <td>历时 ≈ 11 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10744</span><a href="https://github.com/vllm-project/vllm-omni/pull/10744" target="_blank">[Bugfix][FLUX.2] Backport output-size validation to v0.34.0</a><br><span class="muted">4 文件 · 1 commit · 2026-11-19 20:41 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+52</span> <span class="codedel">−17</span></td>
+          <td>2026-11-20 09:41 合并</td>
+          <td>历时 ≈ 13 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10740</span><a href="https://github.com/vllm-project/vllm-omni/pull/10740" target="_blank">[Bugfix][release/v0.34.0] Backport HunyuanImage3 MR2 sampling fix</a><br><span class="muted">9 文件 · 2 commit · 2026-11-19 19:18 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+322</span> <span class="codedel">−371</span></td>
+          <td>2026-11-20 09:41 合并</td>
+          <td>历时 ≈ 14.4 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10647</span><a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank">[Bugfix] Backport MiniCPM duplex forced-response latch fix (#10546) to v0.34.0</a><br><span class="muted">17 文件 · 15 commit · 2026-11-18 21:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+635</span> <span class="codedel">−36</span></td>
+          <td>2026-11-20 10:37 合并</td>
+          <td>历时 ≈ 37.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10773</span><a href="https://github.com/vllm-project/vllm-omni/pull/10773" target="_blank">[Hardware][Ascend] Backport NPU stack upgrade to v0.34.0 (#10691)</a><br><span class="muted">11 文件 · 1 commit · 2026-11-20 09:25 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+134</span> <span class="codedel">−89</span></td>
+          <td>2026-11-20 10:49 合并</td>
+          <td>历时 ≈ 1.4 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9894</span><a href="https://github.com/vllm-project/vllm-omni/pull/9894" target="_blank">[NPU] Log the torch_npu / CANN build identity at platform init</a><br><span class="muted">3 文件 · 5 commit · 2026-11-05 00:42 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+131</span> <span class="codedel">−1</span></td>
+          <td>2026-11-20 11:53 合并</td>
+          <td>历时 ≈ 15 天 11 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10776</span><a href="https://github.com/vllm-project/vllm-omni/pull/10776" target="_blank">[Cherry-pick][Bugfix][NPU] Fall back to pageable memory when pinned host allocation fails</a><br><span class="muted">2 文件 · 2 commit · 2026-11-20 09:38 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+125</span> <span class="codedel">−14</span></td>
+          <td>2026-11-20 14:15 合并</td>
+          <td>历时 ≈ 4.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10771</span><a href="https://github.com/vllm-project/vllm-omni/pull/10771" target="_blank">[Bugfix][NPU] Backport profiler stack flag fix to v0.34.0</a><br><span class="muted">1 文件 · 3 commit · 2026-11-20 09:03 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+2</span> <span class="codedel">−4</span></td>
+          <td>2026-11-20 15:43 合并</td>
+          <td>历时 ≈ 6.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#9891</span><a href="https://github.com/vllm-project/vllm-omni/pull/9891" target="_blank">[Bugfix][Profiler] Build the wait/warmup/active schedule in the omni torch-profiler wrappers</a><br><span class="muted">4 文件 · 6 commit · 2026-11-05 00:40 提交 · 窗口前创建</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+370</span> <span class="codedel">−0</span></td>
+          <td>2026-11-20 16:21 合并</td>
+          <td>历时 ≈ 15 天 16 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10793</span><a href="https://github.com/vllm-project/vllm-omni/pull/10793" target="_blank">[Bugfix][release/v0.34.0] Backport HunyuanImage3 request VAE RNG fix (#9382)</a><br><span class="muted">10 文件 · 1 commit · 2026-11-20 15:32 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+1497</span> <span class="codedel">−16</span></td>
+          <td>2026-11-20 16:25 合并</td>
+          <td>历时 ≈ 0.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10756</span><a href="https://github.com/vllm-project/vllm-omni/pull/10756" target="_blank">[Bugfix] Backport re-saved Z-Image text encoder loading to v0.34.0</a><br><span class="muted">2 文件 · 1 commit · 2026-11-19 23:10 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+77</span> <span class="codedel">−2</span></td>
+          <td>2026-11-20 16:34 合并</td>
+          <td>历时 ≈ 17.4 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10789</span><a href="https://github.com/vllm-project/vllm-omni/pull/10789" target="_blank">[Cherry-pick][NPU] Log the torch_npu / CANN build identity at platform init</a><br><span class="muted">3 文件 · 1 commit · 2026-11-20 13:19 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+131</span> <span class="codedel">−1</span></td>
+          <td>2026-11-20 17:14 合并</td>
+          <td>历时 ≈ 3.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10797</span><a href="https://github.com/vllm-project/vllm-omni/pull/10797" target="_blank">[Cherry-pick][Bugfix] Fix full-payload accumulation across preemption and aborts (#10692)</a><br><span class="muted">15 文件 · 4 commit · 2026-11-20 15:48 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+640</span> <span class="codedel">−24</span></td>
+          <td>2026-11-20 17:16 合并</td>
+          <td>历时 ≈ 1.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10796</span><a href="https://github.com/vllm-project/vllm-omni/pull/10796" target="_blank">[CI/Build] [v0.34.0] Preserve OmniServer stderr after readiness</a><br><span class="muted">3 文件 · 2 commit · 2026-11-20 15:38 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+94</span> <span class="codedel">−4</span></td>
+          <td>2026-11-20 17:30 合并</td>
+          <td>历时 ≈ 1.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10795</span><a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank">[Bugfix] Return truncated Qwen3-TTS audio on length limits</a><br><span class="muted">6 文件 · 3 commit · 2026-11-20 15:33 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+152</span> <span class="codedel">−183</span></td>
+          <td>2026-11-20 18:28 合并</td>
+          <td>历时 ≈ 2.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10815</span><a href="https://github.com/vllm-project/vllm-omni/pull/10815" target="_blank">[Cherry-pick][Bugfix] Restore native ModelOpt NVFP4 MoE inference (#10264)</a><br><span class="muted">5 文件 · 1 commit · 2026-11-20 17:16 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+104</span> <span class="codedel">−25</span></td>
+          <td>2026-11-20 19:17 合并</td>
+          <td>历时 ≈ 2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10805</span><a href="https://github.com/vllm-project/vllm-omni/pull/10805" target="_blank">[Bugfix] MiniMax-H3: validate the LightX2V Turbo 8-step v1.2 LoRA layout</a><br><span class="muted">3 文件 · 3 commit · 2026-11-20 16:16 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+411</span> <span class="codedel">−25</span></td>
+          <td>2026-11-20 20:29 合并</td>
+          <td>历时 ≈ 4.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10804</span><a href="https://github.com/vllm-project/vllm-omni/pull/10804" target="_blank">[Bugfix][v0.34.0] Backport Qwen-Image-2.1 per-request image RoPE (#10376)</a><br><span class="muted">2 文件 · 1 commit · 2026-11-20 16:12 提交</span></td>
+          <td class="member">wangqiankun13</td>
+          <td><span class="codeadd">+165</span> <span class="codedel">−14</span></td>
+          <td>2026-11-20 21:21 合并</td>
+          <td>历时 ≈ 5.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10807</span><a href="https://github.com/vllm-project/vllm-omni/pull/10807" target="_blank">[Bugfix][Frontend] Backport diffusion-only Anthropic 501 responses to v0.34.0</a><br><span class="muted">2 文件 · 2 commit · 2026-11-20 16:18 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+62</span> <span class="codedel">−0</span></td>
+          <td>2026-11-20 21:32 合并</td>
+          <td>历时 ≈ 5.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10810</span><a href="https://github.com/vllm-project/vllm-omni/pull/10810" target="_blank">[Cherry-pick][Bugfix][Profiler] Build the wait/warmup/active schedule in the omni torch-profiler wrappers</a><br><span class="muted">4 文件 · 3 commit · 2026-11-20 16:43 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+370</span> <span class="codedel">−0</span></td>
+          <td>2026-11-20 21:38 合并</td>
+          <td>历时 ≈ 4.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10738</span><a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank">[Bugfix] Restore MiniCPM-o shutdown and crash cleanup coverage</a><br><span class="muted">11 文件 · 6 commit · 2026-11-19 18:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+298</span> <span class="codedel">−38</span></td>
+          <td>2026-11-20 21:56 合并</td>
+          <td>历时 ≈ 27.5 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10800</span><a href="https://github.com/vllm-project/vllm-omni/pull/10800" target="_blank">[Bugfix] Fix Higgs Audio v3 MRV2 startup and first-batch audio</a><br><span class="muted">11 文件 · 5 commit · 2026-11-20 16:00 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+172</span> <span class="codedel">−20</span></td>
+          <td>2026-11-20 22:33 合并</td>
+          <td>历时 ≈ 6.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10775</span><a href="https://github.com/vllm-project/vllm-omni/pull/10775" target="_blank">[Bugfix][v0.34.0] Backport the Drama 3 silence fix (#10669)</a><br><span class="muted">17 文件 · 3 commit · 2026-11-20 09:36 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+319</span> <span class="codedel">−70</span></td>
+          <td>2026-11-20 22:50 合并</td>
+          <td>历时 ≈ 13.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10866</span><a href="https://github.com/vllm-project/vllm-omni/pull/10866" target="_blank">[Bugfix][v0.34.0] Backport MiniCPM-o cleanup fix (#10738)</a><br><span class="muted">11 文件 · 2 commit · 2026-11-20 23:00 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+298</span> <span class="codedel">−38</span></td>
+          <td>2026-11-20 23:42 合并</td>
+          <td>历时 ≈ 0.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10849</span><a href="https://github.com/vllm-project/vllm-omni/pull/10849" target="_blank">[Model][v0.34.0] Backport Music3/YuE2 MRV2 and Qwen3-TTS/Higgs fixes</a><br><span class="muted">51 文件 · 8 commit · 2026-11-20 18:56 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1576</span> <span class="codedel">−303</span></td>
+          <td>2026-11-21 00:08 合并</td>
+          <td>历时 ≈ 5.2 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10792</span><a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">[Model] Run YuE2 on Model Runner V2</a><br><span class="muted">22 文件 · 11 commit · 2026-11-20 15:23 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+618</span> <span class="codedel">−58</span></td>
+          <td>2026-11-21 01:59 合并</td>
+          <td>历时 ≈ 10.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10873</span><a href="https://github.com/vllm-project/vllm-omni/pull/10873" target="_blank">[Bugfix] Preserve MiniMax Music 3 audio at the context limit</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 00:08 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+100</span> <span class="codedel">−19</span></td>
+          <td>2026-11-21 06:14 合并</td>
+          <td>历时 ≈ 6.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10875</span><a href="https://github.com/vllm-project/vllm-omni/pull/10875" target="_blank">[Bugfix][v0.34.0] Backport Music3 audio delivery and YuE2 review fixes</a><br><span class="muted">9 文件 · 3 commit · 2026-11-21 00:40 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+173</span> <span class="codedel">−26</span></td>
+          <td>2026-11-21 09:00 合并</td>
+          <td>历时 ≈ 8.3 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10886</span><a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">[Bugfix] Restore LingBot Video image generation capability</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 09:31 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+73</span> <span class="codedel">−6</span></td>
+          <td>2026-11-21 10:48 合并</td>
+          <td>历时 ≈ 1.3 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10887</span><a href="https://github.com/vllm-project/vllm-omni/pull/10887" target="_blank">[Bugfix][v0.34.0] Restore LingBot Video image generation capability (#10886)</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 09:33 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+73</span> <span class="codedel">−6</span></td>
+          <td>2026-11-21 10:51 合并</td>
+          <td>历时 ≈ 1.3 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10853</span><a href="https://github.com/vllm-project/vllm-omni/pull/10853" target="_blank">[Cherry-pick][Bugfix] MiniMax-H3: validate the LightX2V Turbo 8-step v1.2 LoRA layout</a><br><span class="muted">3 文件 · 4 commit · 2026-11-20 20:34 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+411</span> <span class="codedel">−25</span></td>
+          <td>2026-11-21 16:14 合并</td>
+          <td>历时 ≈ 19.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10889</span><a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank">[Bugfix] Fix Qwen-Image-2.1 mixed-length RoPE on Ascend</a><br><span class="muted">4 文件 · 4 commit · 2026-11-21 09:57 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+39</span> <span class="codedel">−7</span></td>
+          <td>2026-11-21 16:51 合并</td>
+          <td>历时 ≈ 6.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10888</span><a href="https://github.com/vllm-project/vllm-omni/pull/10888" target="_blank">[Bugfix][v0.34.0] Fix Qwen-Image-2.1 mixed-length RoPE on Ascend</a><br><span class="muted">4 文件 · 3 commit · 2026-11-21 09:47 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+39</span> <span class="codedel">−7</span></td>
+          <td>2026-11-21 16:53 合并</td>
+          <td>历时 ≈ 7.1 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10808</span><a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">[Bugfix][Frontend] Fail in-flight requests during engine shutdown</a><br><span class="muted">15 文件 · 6 commit · 2026-11-20 16:25 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+560</span> <span class="codedel">−31</span></td>
+          <td>2026-11-21 17:05 合并</td>
+          <td>历时 ≈ 24.7 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10890</span><a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">[Bugfix] Preserve JoyAI turn boundaries after cancelled speech</a><br><span class="muted">7 文件 · 6 commit · 2026-11-21 10:18 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+573</span> <span class="codedel">−113</span></td>
+          <td>2026-11-21 17:55 合并</td>
+          <td>历时 ≈ 7.6 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10902</span><a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank">[Bugfix][v0.34.0] Backport JoyAI history and frontend shutdown fixes</a><br><span class="muted">21 文件 · 6 commit · 2026-11-21 14:38 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1136</span> <span class="codedel">−147</span></td>
+          <td>2026-11-21 18:35 合并</td>
+          <td>历时 ≈ 3.9 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10152</span><a href="https://github.com/vllm-project/vllm-omni/pull/10152" target="_blank">[CI/Build] Align Qwen3-Omni benchmarks with the scenario matrix</a><br><span class="muted">31 文件 · 31 commit · 2026-11-11 12:10 提交 · 窗口前创建</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+2644</span> <span class="codedel">−120</span></td>
+          <td>2026-11-21 22:32 合并</td>
+          <td>历时 ≈ 10 天 10 小时</td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10461</span><a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">[Model] Simplify MiniCPM-o 4.5 internals</a><br><span class="muted">114 文件 · 19 commit · 2026-11-16 20:36 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+2011</span> <span class="codedel">−7256</span></td>
+          <td>2026-11-22 23:29 合并</td>
+          <td>历时 ≈ 6 天 3 小时</td>
+        </tr></tbody>
+    </table></div>
+<h3 class="h3">新增 PR（87 个）</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>PR</th><th>作者</th><th>代码量</th><th>Open 时长</th><th>状态</th></tr></thead>
+      <tbody><tr>
+          <td class="pr-title"><span class="pr-id">#10807</span><a href="https://github.com/vllm-project/vllm-omni/pull/10807" target="_blank">[Bugfix][Frontend] Backport diffusion-only Anthropic 501 responses to v0.34.0</a><br><span class="muted">2 文件 · 2 commit · 2026-11-20 16:18 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+62</span> <span class="codedel">−0</span></td>
+          <td>≈ 5.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10771</span><a href="https://github.com/vllm-project/vllm-omni/pull/10771" target="_blank">[Bugfix][NPU] Backport profiler stack flag fix to v0.34.0</a><br><span class="muted">1 文件 · 3 commit · 2026-11-20 09:03 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+2</span> <span class="codedel">−4</span></td>
+          <td>≈ 6.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10744</span><a href="https://github.com/vllm-project/vllm-omni/pull/10744" target="_blank">[Bugfix][FLUX.2] Backport output-size validation to v0.34.0</a><br><span class="muted">4 文件 · 1 commit · 2026-11-19 20:41 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+52</span> <span class="codedel">−17</span></td>
+          <td>≈ 13 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10737</span><a href="https://github.com/vllm-project/vllm-omni/pull/10737" target="_blank">[Bugfix][FLUX.2] Reject output sizes that produce empty latent grids</a><br><span class="muted">4 文件 · 1 commit · 2026-11-19 18:13 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+52</span> <span class="codedel">−17</span></td>
+          <td>≈ 2.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10629</span><a href="https://github.com/vllm-project/vllm-omni/pull/10629" target="_blank">[Bugfix][NPU] Forward the profiler stack flag</a><br><span class="muted">1 文件 · 2 commit · 2026-11-18 17:43 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+2</span> <span class="codedel">−4</span></td>
+          <td>≈ 30.8 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10620</span><a href="https://github.com/vllm-project/vllm-omni/pull/10620" target="_blank">[CI/Build] Backport Wan I2V reference prompt alignment to v0.34.0</a><br><span class="muted">1 文件 · 1 commit · 2026-11-18 16:01 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+8</span> <span class="codedel">−4</span></td>
+          <td>≈ 6.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10619</span><a href="https://github.com/vllm-project/vllm-omni/pull/10619" target="_blank">[Bugfix] Backport diffusion worker startup orphan fix to v0.34.0</a><br><span class="muted">6 文件 · 1 commit · 2026-11-18 15:48 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+36</span> <span class="codedel">−15</span></td>
+          <td>≈ 1.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10524</span><a href="https://github.com/vllm-project/vllm-omni/pull/10524" target="_blank">[Core] Add framework-managed prepared denoise inputs for H3</a><br><span class="muted">12 文件 · 4 commit · 2026-11-17 15:34 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+375</span> <span class="codedel">−41</span></td>
+          <td>≈ 5 天 16 小时</td>
+          <td><span class="badge b-open">OPEN</span> <span class="badge b-draft">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10509</span><a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank">[CI/Build] Align Wan I2V reference prompt cleaning with Omni</a><br><span class="muted">1 文件 · 7 commit · 2026-11-17 12:56 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+8</span> <span class="codedel">−4</span></td>
+          <td>≈ 27.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10495</span><a href="https://github.com/vllm-project/vllm-omni/pull/10495" target="_blank">[CI/Build] Diagnose Wan I2V accuracy with VAE decoder fast path off</a><br><span class="muted">2 文件 · 1 commit · 2026-11-17 09:54 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+552</span> <span class="codedel">−548</span></td>
+          <td>≈ 5.3 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10440</span><a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank">[Bugfix] Prevent diffusion worker orphans during startup</a><br><span class="muted">6 文件 · 7 commit · 2026-11-16 14:10 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="codeadd">+36</span> <span class="codedel">−15</span></td>
+          <td>≈ 2 天 2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10920</span><a href="https://github.com/vllm-project/vllm-omni/pull/10920" target="_blank">[Bugfix] Make diffusion MoE LoRA opt-in via --enable-moe-lora</a><br><span class="muted">13 文件 · 2 commit · 2026-11-22 11:26 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+82</span> <span class="codedel">−148</span></td>
+          <td>≈ 20.6 小时</td>
+          <td><span class="badge b-open">OPEN</span> <span class="badge b-draft">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10815</span><a href="https://github.com/vllm-project/vllm-omni/pull/10815" target="_blank">[Cherry-pick][Bugfix] Restore native ModelOpt NVFP4 MoE inference (#10264)</a><br><span class="muted">5 文件 · 1 commit · 2026-11-20 17:16 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+104</span> <span class="codedel">−25</span></td>
+          <td>≈ 2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10802</span><a href="https://github.com/vllm-project/vllm-omni/pull/10802" target="_blank">[Bugfix][Diffusion] Skip implicit MoE LoRA for native ModelOpt NVFP4</a><br><span class="muted">5 文件 · 1 commit · 2026-11-20 16:03 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+104</span> <span class="codedel">−25</span></td>
+          <td>≈ 0.7 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10797</span><a href="https://github.com/vllm-project/vllm-omni/pull/10797" target="_blank">[Cherry-pick][Bugfix] Fix full-payload accumulation across preemption and aborts (#10692)</a><br><span class="muted">15 文件 · 4 commit · 2026-11-20 15:48 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+640</span> <span class="codedel">−24</span></td>
+          <td>≈ 1.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10692</span><a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">[Bugfix] Fix full-payload accumulation across preemption and aborts</a><br><span class="muted">15 文件 · 6 commit · 2026-11-19 10:34 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="codeadd">+640</span> <span class="codedel">−24</span></td>
+          <td>≈ 8.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10808</span><a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">[Bugfix][Frontend] Fail in-flight requests during engine shutdown</a><br><span class="muted">15 文件 · 6 commit · 2026-11-20 16:25 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+560</span> <span class="codedel">−31</span></td>
+          <td>≈ 24.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10725</span><a href="https://github.com/vllm-project/vllm-omni/pull/10725" target="_blank">[CI/Build] Drop flaky Qwen3-Omni long-audio 2048-token variant</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 16:27 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+1</span> <span class="codedel">−1</span></td>
+          <td>≈ 3 天 16 小时</td>
+          <td><span class="badge b-open">OPEN</span> <span class="badge b-draft">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10711</span><a href="https://github.com/vllm-project/vllm-omni/pull/10711" target="_blank">[CI/Build] Backport Qwen3-Omni runtime OOM workload fix to v0.34.0</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 14:51 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+15</span> <span class="codedel">−6</span></td>
+          <td>≈ 0.1 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10701</span><a href="https://github.com/vllm-project/vllm-omni/pull/10701" target="_blank">[CI/Build] Backport Qwen3-Omni LoRA test startup timeout to v0.34.0</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 11:57 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+3</span> <span class="codedel">−0</span></td>
+          <td>≈ 9.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10700</span><a href="https://github.com/vllm-project/vllm-omni/pull/10700" target="_blank">[CI/Build] Allow Qwen3-Omni LoRA test more startup time</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 11:56 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+3</span> <span class="codedel">−0</span></td>
+          <td>≈ 6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10696</span><a href="https://github.com/vllm-project/vllm-omni/pull/10696" target="_blank">[Hardware][Ascend] Backport Qwen3-Omni text-only latency fix to v0.34.0</a><br><span class="muted">3 文件 · 6 commit · 2026-11-19 11:19 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+132</span> <span class="codedel">−3</span></td>
+          <td>≈ 5.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10631</span><a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank">[Hardware][Ascend] Skip Qwen3-Omni Talker payloads for text-only batches</a><br><span class="muted">3 文件 · 6 commit · 2026-11-18 18:23 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+132</span> <span class="codedel">−3</span></td>
+          <td>≈ 26.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10626</span><a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank">[Bugfix] Fail serving benchmarks early on VAD and warmup errors</a><br><span class="muted">10 文件 · 4 commit · 2026-11-18 17:06 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+454</span> <span class="codedel">−26</span></td>
+          <td>≈ 26.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10539</span><a href="https://github.com/vllm-project/vllm-omni/pull/10539" target="_blank">[Bugfix] Preserve multimodal payloads across stage-0 replicas</a><br><span class="muted">5 文件 · 4 commit · 2026-11-17 17:28 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+183</span> <span class="codedel">−3</span></td>
+          <td>≈ 3.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10499</span><a href="https://github.com/vllm-project/vllm-omni/pull/10499" target="_blank">[Bugfix] Restore Qwen3-Omni Talker FULL CUDA graphs</a><br><span class="muted">3 文件 · 4 commit · 2026-11-17 11:46 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+59</span> <span class="codedel">−2</span></td>
+          <td>≈ 2.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10455</span><a href="https://github.com/vllm-project/vllm-omni/pull/10455" target="_blank">[CI/Build] Fix Qwen duplex history policy coverage</a><br><span class="muted">2 文件 · 3 commit · 2026-11-16 18:52 提交</span></td>
+          <td class="member">psv666</td>
+          <td><span class="codeadd">+70</span> <span class="codedel">−12</span></td>
+          <td>≈ 2.3 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10775</span><a href="https://github.com/vllm-project/vllm-omni/pull/10775" target="_blank">[Bugfix][v0.34.0] Backport the Drama 3 silence fix (#10669)</a><br><span class="muted">17 文件 · 3 commit · 2026-11-20 09:36 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+319</span> <span class="codedel">−70</span></td>
+          <td>≈ 13.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10756</span><a href="https://github.com/vllm-project/vllm-omni/pull/10756" target="_blank">[Bugfix] Backport re-saved Z-Image text encoder loading to v0.34.0</a><br><span class="muted">2 文件 · 1 commit · 2026-11-19 23:10 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+77</span> <span class="codedel">−2</span></td>
+          <td>≈ 17.4 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10669</span><a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank">[Bugfix] Reduce silent collapses in Drama 3 speech generation</a><br><span class="muted">17 文件 · 6 commit · 2026-11-18 23:44 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+320</span> <span class="codedel">−70</span></td>
+          <td>≈ 25.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10420</span><a href="https://github.com/vllm-project/vllm-omni/pull/10420" target="_blank">[Model] Prototype CUDA head-group overlap for MiniMax-H3</a><br><span class="muted">9 文件 · 3 commit · 2026-11-16 09:32 提交</span></td>
+          <td class="member">zengchuang-hw</td>
+          <td><span class="codeadd">+321</span> <span class="codedel">−10</span></td>
+          <td>≈ 6 天 23 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10902</span><a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank">[Bugfix][v0.34.0] Backport JoyAI history and frontend shutdown fixes</a><br><span class="muted">21 文件 · 6 commit · 2026-11-21 14:38 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1136</span> <span class="codedel">−147</span></td>
+          <td>≈ 3.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10890</span><a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">[Bugfix] Preserve JoyAI turn boundaries after cancelled speech</a><br><span class="muted">7 文件 · 6 commit · 2026-11-21 10:18 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+573</span> <span class="codedel">−113</span></td>
+          <td>≈ 7.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10889</span><a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank">[Bugfix] Fix Qwen-Image-2.1 mixed-length RoPE on Ascend</a><br><span class="muted">4 文件 · 4 commit · 2026-11-21 09:57 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+39</span> <span class="codedel">−7</span></td>
+          <td>≈ 6.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10888</span><a href="https://github.com/vllm-project/vllm-omni/pull/10888" target="_blank">[Bugfix][v0.34.0] Fix Qwen-Image-2.1 mixed-length RoPE on Ascend</a><br><span class="muted">4 文件 · 3 commit · 2026-11-21 09:47 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+39</span> <span class="codedel">−7</span></td>
+          <td>≈ 7.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10887</span><a href="https://github.com/vllm-project/vllm-omni/pull/10887" target="_blank">[Bugfix][v0.34.0] Restore LingBot Video image generation capability (#10886)</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 09:33 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+73</span> <span class="codedel">−6</span></td>
+          <td>≈ 1.3 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10886</span><a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">[Bugfix] Restore LingBot Video image generation capability</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 09:31 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+73</span> <span class="codedel">−6</span></td>
+          <td>≈ 1.3 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10875</span><a href="https://github.com/vllm-project/vllm-omni/pull/10875" target="_blank">[Bugfix][v0.34.0] Backport Music3 audio delivery and YuE2 review fixes</a><br><span class="muted">9 文件 · 3 commit · 2026-11-21 00:40 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+173</span> <span class="codedel">−26</span></td>
+          <td>≈ 8.3 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10873</span><a href="https://github.com/vllm-project/vllm-omni/pull/10873" target="_blank">[Bugfix] Preserve MiniMax Music 3 audio at the context limit</a><br><span class="muted">5 文件 · 1 commit · 2026-11-21 00:08 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+100</span> <span class="codedel">−19</span></td>
+          <td>≈ 6.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10849</span><a href="https://github.com/vllm-project/vllm-omni/pull/10849" target="_blank">[Model][v0.34.0] Backport Music3/YuE2 MRV2 and Qwen3-TTS/Higgs fixes</a><br><span class="muted">51 文件 · 8 commit · 2026-11-20 18:56 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+1576</span> <span class="codedel">−303</span></td>
+          <td>≈ 5.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10800</span><a href="https://github.com/vllm-project/vllm-omni/pull/10800" target="_blank">[Bugfix] Fix Higgs Audio v3 MRV2 startup and first-batch audio</a><br><span class="muted">11 文件 · 5 commit · 2026-11-20 16:00 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+172</span> <span class="codedel">−20</span></td>
+          <td>≈ 6.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10795</span><a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank">[Bugfix] Return truncated Qwen3-TTS audio on length limits</a><br><span class="muted">6 文件 · 3 commit · 2026-11-20 15:33 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+152</span> <span class="codedel">−183</span></td>
+          <td>≈ 2.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10792</span><a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">[Model] Run YuE2 on Model Runner V2</a><br><span class="muted">22 文件 · 11 commit · 2026-11-20 15:23 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+618</span> <span class="codedel">−58</span></td>
+          <td>≈ 10.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10773</span><a href="https://github.com/vllm-project/vllm-omni/pull/10773" target="_blank">[Hardware][Ascend] Backport NPU stack upgrade to v0.34.0 (#10691)</a><br><span class="muted">11 文件 · 1 commit · 2026-11-20 09:25 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+134</span> <span class="codedel">−89</span></td>
+          <td>≈ 1.4 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10750</span><a href="https://github.com/vllm-project/vllm-omni/pull/10750" target="_blank">[Bugfix][v0.34.0] Backport MRv2 audio transport fixes (#10721)</a><br><span class="muted">40 文件 · 1 commit · 2026-11-19 22:11 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+517</span> <span class="codedel">−76</span></td>
+          <td>≈ 1.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10728</span><a href="https://github.com/vllm-project/vllm-omni/pull/10728" target="_blank">[Model] Support MiniCPM-o 4.5 streaming text input</a><br><span class="muted">25 文件 · 3 commit · 2026-11-19 16:54 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+665</span> <span class="codedel">−50</span></td>
+          <td>≈ 3 天 15 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10721</span><a href="https://github.com/vllm-project/vllm-omni/pull/10721" target="_blank">[Bugfix] Restore MRv2 transport across audio pipelines</a><br><span class="muted">40 文件 · 8 commit · 2026-11-19 16:13 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+517</span> <span class="codedel">−76</span></td>
+          <td>≈ 5.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10709</span><a href="https://github.com/vllm-project/vllm-omni/pull/10709" target="_blank">[Bugfix] Backport TTS synthesis error handling to v0.34.0 (#9693)</a><br><span class="muted">4 文件 · 4 commit · 2026-11-19 13:43 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+101</span> <span class="codedel">−18</span></td>
+          <td>≈ 1.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10544</span><a href="https://github.com/vllm-project/vllm-omni/pull/10544" target="_blank">[CI/Build] Require complete Seed-TTS request coverage</a><br><span class="muted">2 文件 · 3 commit · 2026-11-17 19:25 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+122</span> <span class="codedel">−1</span></td>
+          <td>≈ 5 天 13 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10503</span><a href="https://github.com/vllm-project/vllm-omni/pull/10503" target="_blank">[Bugfix] Restore Qwen3-TTS MRv2 FULL graph replay</a><br><span class="muted">5 文件 · 2 commit · 2026-11-17 12:17 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+107</span> <span class="codedel">−8</span></td>
+          <td>≈ 2.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10461</span><a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">[Model] Simplify MiniCPM-o 4.5 internals</a><br><span class="muted">114 文件 · 19 commit · 2026-11-16 20:36 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+2011</span> <span class="codedel">−7256</span></td>
+          <td>≈ 6 天 3 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10439</span><a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">[Bugfix] Preserve duplex stats in native MRv2 connector sends</a><br><span class="muted">3 文件 · 3 commit · 2026-11-16 13:53 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="codeadd">+103</span> <span class="codedel">−3</span></td>
+          <td>≈ 2 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10811</span><a href="https://github.com/vllm-project/vllm-omni/pull/10811" target="_blank">[Bugfix][Frontend] Reuse upstream limits for media inputs</a><br><span class="muted">11 文件 · 1 commit · 2026-11-20 17:03 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+511</span> <span class="codedel">−178</span></td>
+          <td>≈ 0.7 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10796</span><a href="https://github.com/vllm-project/vllm-omni/pull/10796" target="_blank">[CI/Build] [v0.34.0] Preserve OmniServer stderr after readiness</a><br><span class="muted">3 文件 · 2 commit · 2026-11-20 15:38 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+94</span> <span class="codedel">−4</span></td>
+          <td>≈ 1.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10794</span><a href="https://github.com/vllm-project/vllm-omni/pull/10794" target="_blank">[CI/Build] Capture tiny diffusion failure logs on v0.30.0</a><br><span class="muted">2 文件 · 1 commit · 2026-11-20 15:33 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+84</span> <span class="codedel">−1</span></td>
+          <td>≈ 0 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10793</span><a href="https://github.com/vllm-project/vllm-omni/pull/10793" target="_blank">[Bugfix][release/v0.34.0] Backport HunyuanImage3 request VAE RNG fix (#9382)</a><br><span class="muted">10 文件 · 1 commit · 2026-11-20 15:32 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+1497</span> <span class="codedel">−16</span></td>
+          <td>≈ 0.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10740</span><a href="https://github.com/vllm-project/vllm-omni/pull/10740" target="_blank">[Bugfix][release/v0.34.0] Backport HunyuanImage3 MR2 sampling fix</a><br><span class="muted">9 文件 · 2 commit · 2026-11-19 19:18 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+322</span> <span class="codedel">−371</span></td>
+          <td>≈ 14.4 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10727</span><a href="https://github.com/vllm-project/vllm-omni/pull/10727" target="_blank">[CI/Build] Preserve OmniServer stderr after readiness</a><br><span class="muted">3 文件 · 1 commit · 2026-11-19 16:50 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+94</span> <span class="codedel">−4</span></td>
+          <td>≈ 11.4 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10716</span><a href="https://github.com/vllm-project/vllm-omni/pull/10716" target="_blank">[CI/Bugfix] Require /health before an OmniServer counts as ready</a><br><span class="muted">2 文件 · 1 commit · 2026-11-19 15:14 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="codeadd">+194</span> <span class="codedel">−2</span></td>
+          <td>≈ 0.7 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10866</span><a href="https://github.com/vllm-project/vllm-omni/pull/10866" target="_blank">[Bugfix][v0.34.0] Backport MiniCPM-o cleanup fix (#10738)</a><br><span class="muted">11 文件 · 2 commit · 2026-11-20 23:00 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+298</span> <span class="codedel">−38</span></td>
+          <td>≈ 0.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10751</span><a href="https://github.com/vllm-project/vllm-omni/pull/10751" target="_blank">[Bugfix][VoxCPM2] Backport edge digit pronunciation fixes to v0.34.0</a><br><span class="muted">5 文件 · 1 commit · 2026-11-19 22:18 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+380</span> <span class="codedel">−1</span></td>
+          <td>≈ 11 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10743</span><a href="https://github.com/vllm-project/vllm-omni/pull/10743" target="_blank">[Bugfix] Preserve MiniCPM-o duplex turn decisions and replay bounds</a><br><span class="muted">10 文件 · 2 commit · 2026-11-19 20:17 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+256</span> <span class="codedel">−58</span></td>
+          <td>≈ 7.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10738</span><a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank">[Bugfix] Restore MiniCPM-o shutdown and crash cleanup coverage</a><br><span class="muted">11 文件 · 6 commit · 2026-11-19 18:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+298</span> <span class="codedel">−38</span></td>
+          <td>≈ 27.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10714</span><a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank">[Bugfix] Clear completed duplex playback on barge-in</a><br><span class="muted">5 文件 · 3 commit · 2026-11-19 15:02 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+192</span> <span class="codedel">−9</span></td>
+          <td>≈ 4.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10706</span><a href="https://github.com/vllm-project/vllm-omni/pull/10706" target="_blank">[Bugfix] Fix completed duplex playback interruption on v0.34.0</a><br><span class="muted">5 文件 · 3 commit · 2026-11-19 12:54 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+186</span> <span class="codedel">−9</span></td>
+          <td>≈ 7.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10647</span><a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank">[Bugfix] Backport MiniCPM duplex forced-response latch fix (#10546) to v0.34.0</a><br><span class="muted">17 文件 · 15 commit · 2026-11-18 21:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+635</span> <span class="codedel">−36</span></td>
+          <td>≈ 37.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10595</span><a href="https://github.com/vllm-project/vllm-omni/pull/10595" target="_blank">[Hardware][Ascend][perf] Optimize MiniCPM-o MRv2 speech serving</a><br><span class="muted">55 文件 · 23 commit · 2026-11-18 11:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+4453</span> <span class="codedel">−544</span></td>
+          <td>≈ 4 天 21 小时</td>
+          <td><span class="badge b-open">OPEN</span> <span class="badge b-draft">Draft</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10550</span><a href="https://github.com/vllm-project/vllm-omni/pull/10550" target="_blank">[Deploy][MiniCPM-o 4.5] Disable unverified CUDA Code2Wav toggles behind seed-tts illegal-access crash</a><br><span class="muted">3 文件 · 1 commit · 2026-11-17 22:23 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+15</span> <span class="codedel">−17</span></td>
+          <td>≈ 11.8 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10546</span><a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">[Bugfix] Recover truncated last-scene answers in MiniCPM duplex e2e via input-tail replay</a><br><span class="muted">12 文件 · 11 commit · 2026-11-17 20:21 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+407</span> <span class="codedel">−15</span></td>
+          <td>≈ 24.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10443</span><a href="https://github.com/vllm-project/vllm-omni/pull/10443" target="_blank">[Core] Support Qwen3-Omni DFlash and resumable speech on MRv2</a><br><span class="muted">28 文件 · 11 commit · 2026-11-16 14:25 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+1397</span> <span class="codedel">−93</span></td>
+          <td>≈ 6 天 18 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10435</span><a href="https://github.com/vllm-project/vllm-omni/pull/10435" target="_blank">[Bugfix][Ascend] Restore MiniCPM-o MRv2 FULL graphs and two-card Nightly</a><br><span class="muted">5 文件 · 5 commit · 2026-11-16 12:52 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+46</span> <span class="codedel">−9</span></td>
+          <td>≈ 5.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10434</span><a href="https://github.com/vllm-project/vllm-omni/pull/10434" target="_blank">[Bugfix] Preserve duplex work attribution across MRv2 chunks</a><br><span class="muted">21 文件 · 24 commit · 2026-11-16 12:51 提交</span></td>
+          <td class="member">y-null</td>
+          <td><span class="codeadd">+252</span> <span class="codedel">−82</span></td>
+          <td>≈ 31.5 小时（至关闭）</td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10853</span><a href="https://github.com/vllm-project/vllm-omni/pull/10853" target="_blank">[Cherry-pick][Bugfix] MiniMax-H3: validate the LightX2V Turbo 8-step v1.2 LoRA layout</a><br><span class="muted">3 文件 · 4 commit · 2026-11-20 20:34 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+411</span> <span class="codedel">−25</span></td>
+          <td>≈ 19.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10810</span><a href="https://github.com/vllm-project/vllm-omni/pull/10810" target="_blank">[Cherry-pick][Bugfix][Profiler] Build the wait/warmup/active schedule in the omni torch-profiler wrappers</a><br><span class="muted">4 文件 · 3 commit · 2026-11-20 16:43 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+370</span> <span class="codedel">−0</span></td>
+          <td>≈ 4.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10805</span><a href="https://github.com/vllm-project/vllm-omni/pull/10805" target="_blank">[Bugfix] MiniMax-H3: validate the LightX2V Turbo 8-step v1.2 LoRA layout</a><br><span class="muted">3 文件 · 3 commit · 2026-11-20 16:16 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+411</span> <span class="codedel">−25</span></td>
+          <td>≈ 4.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10790</span><a href="https://github.com/vllm-project/vllm-omni/pull/10790" target="_blank">[Bugfix] Simplify diffusion IPC D2H staging</a><br><span class="muted">2 文件 · 2 commit · 2026-11-20 14:21 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+36</span> <span class="codedel">−33</span></td>
+          <td>≈ 2 天 18 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10789</span><a href="https://github.com/vllm-project/vllm-omni/pull/10789" target="_blank">[Cherry-pick][NPU] Log the torch_npu / CANN build identity at platform init</a><br><span class="muted">3 文件 · 1 commit · 2026-11-20 13:19 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+131</span> <span class="codedel">−1</span></td>
+          <td>≈ 3.9 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10776</span><a href="https://github.com/vllm-project/vllm-omni/pull/10776" target="_blank">[Cherry-pick][Bugfix][NPU] Fall back to pageable memory when pinned host allocation fails</a><br><span class="muted">2 文件 · 2 commit · 2026-11-20 09:38 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+125</span> <span class="codedel">−14</span></td>
+          <td>≈ 4.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10715</span><a href="https://github.com/vllm-project/vllm-omni/pull/10715" target="_blank">[CI][bugfix] Use latest MiniMax-H3 revision in quantization quality test</a><br><span class="muted">1 文件 · 4 commit · 2026-11-19 15:11 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+1</span> <span class="codedel">−4</span></td>
+          <td>≈ 6.4 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10702</span><a href="https://github.com/vllm-project/vllm-omni/pull/10702" target="_blank">[Cherry-pick][Bugfix][test]: accept both staged-write representations in rope shim test</a><br><span class="muted">1 文件 · 1 commit · 2026-11-19 12:13 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+7</span> <span class="codedel">−1</span></td>
+          <td>≈ 8.5 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10633</span><a href="https://github.com/vllm-project/vllm-omni/pull/10633" target="_blank">[Bugfix][test]: accept both staged-write representations in rope shim test</a><br><span class="muted">1 文件 · 2 commit · 2026-11-18 18:34 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+7</span> <span class="codedel">−1</span></td>
+          <td>≈ 17.1 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10581</span><a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank">[Bugfix] Guard MiniCPM-o flow encoder graph capture against cyclic GC</a><br><span class="muted">3 文件 · 4 commit · 2026-11-18 08:01 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+83</span> <span class="codedel">−7</span></td>
+          <td>≈ 6.7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10523</span><a href="https://github.com/vllm-project/vllm-omni/pull/10523" target="_blank">[CI/Build] Re-import DFX diffusion runner without a stale package attribute</a><br><span class="muted">1 文件 · 2 commit · 2026-11-17 15:33 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+21</span> <span class="codedel">−3</span></td>
+          <td>≈ 1.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10433</span><a href="https://github.com/vllm-project/vllm-omni/pull/10433" target="_blank">[Cherry-pick] [Bugfix] Clean request artifacts on pre-registration rejection</a><br><span class="muted">3 文件 · 1 commit · 2026-11-16 11:56 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="codeadd">+56</span> <span class="codedel">−8</span></td>
+          <td>≈ 3 天 7 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10804</span><a href="https://github.com/vllm-project/vllm-omni/pull/10804" target="_blank">[Bugfix][v0.34.0] Backport Qwen-Image-2.1 per-request image RoPE (#10376)</a><br><span class="muted">2 文件 · 1 commit · 2026-11-20 16:12 提交</span></td>
+          <td class="member">wangqiankun13</td>
+          <td><span class="codeadd">+165</span> <span class="codedel">−14</span></td>
+          <td>≈ 5.2 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10451</span><a href="https://github.com/vllm-project/vllm-omni/pull/10451" target="_blank">[Bugfix][Qwen-Image-Edit] Initialize the text encoder on CPU</a><br><span class="muted">3 文件 · 2 commit · 2026-11-16 17:29 提交</span></td>
+          <td class="member">wangqiankun13</td>
+          <td><span class="codeadd">+81</span> <span class="codedel">−7</span></td>
+          <td>≈ 9.6 小时（已合入）</td>
+          <td><span class="badge b-merged">MERGED</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10431</span><a href="https://github.com/vllm-project/vllm-omni/pull/10431" target="_blank">[CI/Build][Bugfix] Fix HunyuanImage3 sharing revision and run TP2 E2E locally</a><br><span class="muted">6 文件 · 1 commit · 2026-11-16 11:34 提交</span></td>
+          <td class="member">wangqiankun13</td>
+          <td><span class="codeadd">+123</span> <span class="codedel">−94</span></td>
+          <td>≈ 6 天 20 小时</td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Issue 明细 <span class="tag">10 个</span></h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Issue</th><th>作者</th><th>类型</th><th>状态</th></tr></thead>
+      <tbody><tr>
+          <td class="pr-title"><span class="pr-id">#10548</span><a href="https://github.com/vllm-project/vllm-omni/issues/10548" target="_blank">[CI] MiniMax-H3-Image functional, performance and accuracy coverage on GPU and NPU</a><br><span class="muted">2026-11-17 20:41 提交</span></td>
+          <td class="member">ShengDev</td>
+          <td><span class="badge b-perf">CI</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10798</span><a href="https://github.com/vllm-project/vllm-omni/issues/10798" target="_blank">[Bug] Make diffusion MoE LoRA opt-in for request-time expert adapters</a><br><span class="muted">2026-11-20 15:56 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="badge b-perf">Bug</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10541</span><a href="https://github.com/vllm-project/vllm-omni/issues/10541" target="_blank">[RFC]: Request-scoped decoded-video reuse across input consumers</a><br><span class="muted">2026-11-17 18:00 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="badge b-perf">RFC</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10537</span><a href="https://github.com/vllm-project/vllm-omni/issues/10537" target="_blank">[RFC][Draft]: Shared VAE Tile Execution for Graph Replay and Multi-Stream Scheduling</a><br><span class="muted">2026-11-17 17:21 提交</span></td>
+          <td class="member">BLANKETusers</td>
+          <td><span class="badge b-perf">RFC</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10954</span><a href="https://github.com/vllm-project/vllm-omni/issues/10954" target="_blank">[Feature]: Add SOVBench-O support to the vLLM-Omni serving benchmark</a><br><span class="muted">2026-11-22 22:52 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="badge b-perf">high priority</span> <span class="muted">label: high priority</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10953</span><a href="https://github.com/vllm-project/vllm-omni/issues/10953" target="_blank">[Feature]: Add StreamOV-style context compression for MiniCPM-o 4.5 long-video duplex sessions</a><br><span class="muted">2026-11-22 22:49 提交</span></td>
+          <td class="member">amy-why-3459</td>
+          <td><span class="badge b-perf">high priority</span> <span class="muted">label: high priority</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10453</span><a href="https://github.com/vllm-project/vllm-omni/issues/10453" target="_blank">[Feature][Diffusion]: Framework-managed prepared denoise inputs and key-model migration</a><br><span class="muted">2026-11-16 17:56 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="badge b-perf">Feature</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10448</span><a href="https://github.com/vllm-project/vllm-omni/issues/10448" target="_blank">[Feature]: HCMS-inspired head-chunked communication-attention overlap for diffusion USP</a><br><span class="muted">2026-11-16 15:50 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="badge b-perf">enhancement</span> <span class="muted">label: enhancement</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10446</span><a href="https://github.com/vllm-project/vllm-omni/issues/10446" target="_blank">[Performance] Shared VAE graph and multi-stream tile execution</a><br><span class="muted">2026-11-16 15:26 提交</span></td>
+          <td class="member">Bounty-hunter</td>
+          <td><span class="badge b-perf">Performance</span></td>
+          <td><span class="badge b-open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td class="pr-title"><span class="pr-id">#10580</span><a href="https://github.com/vllm-project/vllm-omni/issues/10580" target="_blank">[Bug] Cyclic GC during MiniCPM-o flow encoder CUDA graph capture invalidates the capture</a><br><span class="muted">2026-11-18 07:57 提交</span></td>
+          <td class="member">Dong1017</td>
+          <td><span class="badge b-perf">Bug</span></td>
+          <td><span class="badge b-closed">CLOSED</span></td>
+        </tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>评论明细 <span class="tag">共 494 条</span></h2>
+    <div class="sec-desc">构成：会话评论 246 条 ＋ 行内 Review 评论 146 条 ＋ 正式评审 102 条。</div>
+    <div class="cmt-grid">
+      <div class="cmt-card">
+        <div class="head"><span class="who">ShengDev</span><span class="count">42</span></div>
+        <ul>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10807" target="_blank">PR #10807</a> 会话评论 ×2<br><span class="muted">“End-to-end verification passed on the release backport `9918ae64a`. I …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10694" target="_blank">条目 #10694</a> 会话评论 ×3<br><span class="muted">“LGTM @linyueqian @yenuo26 PTAL”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10407" target="_blank">条目 #10407</a> 行内评论 ×4<br><span class="muted">“Added `mirror_hardwares: h100_1` to CUDA Ready in `14f7da5da` and alig…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9290" target="_blank">条目 #9290</a> 行内评论 ×2<br><span class="muted">“Could we drop the two condition-image test groups from this patch? The…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/8877" target="_blank">条目 #8877</a> 会话评论 ×3<br><span class="muted">“I tested the NPU profiler on an Ascend A2 (910B1) with CANN 8.5.1 and …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9129" target="_blank">条目 #9129</a> 会话评论<br><span class="muted">“Thanks for the original fix, @alexisromtz-lab. I opened #10629 and cre…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10744" target="_blank">PR #10744</a> 会话评论<br><span class="muted">“@Bounty-hunter cherry pick #10737 , PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10629" target="_blank">PR #10629</a> 会话评论 ×2<br><span class="muted">“@NickCao I am asking the author of this comment the purpose of this ki…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10737" target="_blank">PR #10737</a> 会话评论<br><span class="muted">“@Bounty-hunter PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9290" target="_blank">条目 #9290</a> 会话评论<br><span class="muted">“Could you sync this branch with the current main and resolve the merge…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10587" target="_blank">条目 #10587</a> 会话评论<br><span class="muted">“The 500 comes from the Anthropic route&#39;s app-state lookup. On a diffus…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10694" target="_blank">条目 #10694</a> 行内评论 ×2<br><span class="muted">“Could we replace this stub test with HTTP assertions for both `/v1/mes…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10407" target="_blank">条目 #10407</a> 会话评论<br><span class="muted">“@yenuo26 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10620" target="_blank">PR #10620</a> 会话评论<br><span class="muted">“@yenuo26 cherry pick #10509 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank">PR #10440</a> 会话评论 ×4<br><span class="muted">“## Remote validation (H200) Host: env `omni-v033`, Wan2.2 I2V reliabil…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10440" target="_blank">PR #10440</a> 行内评论<br><span class="muted">“You&#39;re right. The `ppid &lt;= 1` heuristic has been removed. In `e1364a86…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank">PR #10509</a> 会话评论 ×3<br><span class="muted">“Fresh remote reproduction and validation for this PR. - Baseline runne…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10453" target="_blank">条目 #10453</a> 会话评论<br><span class="muted">“Here is a concrete layering proposal for the prepared-denoise-inputs c…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10428" target="_blank">条目 #10428</a> 会话评论 ×2<br><span class="muted">“## Reproduction note We could **not** reproduce the ~0.843 SSIM failur…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10049" target="_blank">PR #10049</a> 会话评论 ×2<br><span class="muted">“## 4-GPU request-streaming e2e (realtime chunk observation) **Commit:*…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10398" target="_blank">条目 #10398</a> 会话评论 ×2<br><span class="muted">“## Reproduction update Independently reproduced on a remote 2-GPU Linu…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10694" target="_blank">条目 #10694</a> 提交正式评审（COMMENTED）<br><span class="muted">“I checked the vLLM 0.34 Anthropic routes. Both translate `NotImplement…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9290" target="_blank">条目 #9290</a> 提交正式评审（COMMENTED）<br><span class="muted">“The model-level minimum matches the latent-grid calculation and addres…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">BLANKETusers</span><span class="count">33</span></div>
+        <ul>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10264" target="_blank">条目 #10264</a> 行内评论 ×2<br><span class="muted">“[P2] This case documents the leftover #10114 path: a ModelOpt FP8 mixe…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10114" target="_blank">条目 #10114</a> 会话评论<br><span class="muted">“Release update: #10815 backports Dominik Farhan&#39;s ModelOpt NVFP4 fix f…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">PR #10692</a> 行内评论<br><span class="muted">“Fixed in 7cdd964. Native request registration now preserves the live r…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/8977" target="_blank">条目 #8977</a> 会话评论<br><span class="muted">“@wenj-yan I checked current `main` after #10365. The NPU V1 runner tha…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10264" target="_blank">条目 #10264</a> 会话评论 ×2<br><span class="muted">“#10114 is in the v0.34.0 milestone, and this PR is the current fix in …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10446" target="_blank">条目 #10446</a> 会话评论 ×3<br><span class="muted">“Thanks, I&#39;ll take the lead on the quick feasibility and benefit study …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">PR #10692</a> 会话评论 ×2<br><span class="muted">“Following up on the [P1 review](https://github.com/vllm-project/vllm-o…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10705" target="_blank">条目 #10705</a> 行内评论 ×2<br><span class="muted">“[P1] `_cuda_valid_lengths` treats `max_seqlen_q` / `max_seqlen_k` as a…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10541" target="_blank">Issue #10541</a> 会话评论 ×2<br><span class="muted">“Thanks for offering to take a narrow Cosmos3 first PR. I agree with th…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8978" target="_blank">条目 #8978</a> 会话评论<br><span class="muted">“@wenj-yan This PR still conflicts with `main`, and #8977 is in the v0.…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10257" target="_blank">条目 #10257</a> 行内评论 ×3<br><span class="muted">“Updated in 983612c84. The HyperFlow DiT extends the HSDP ignored-modul…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10257" target="_blank">条目 #10257</a> 会话评论<br><span class="muted">“Thanks for the review. In 983612c84, I moved HyperFlow under minimax_h…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10333" target="_blank">条目 #10333</a> 会话评论<br><span class="muted">“Closing as not a product bug for default serving. This cold/warm drift…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10334" target="_blank">条目 #10334</a> 会话评论<br><span class="muted">“Closing without merge. The cold/warm FA3 drift addressed here matches …”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10327" target="_blank">条目 #10327</a> 行内评论 ×3<br><span class="muted">“Addressed in `cb439754f`: Removed the UID-wide capacity lock entirely.…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10376" target="_blank">条目 #10376</a> 行内评论 ×2<br><span class="muted">“[P1] This guard drops the per-request frame-RoPE correction whenever t…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10408" target="_blank">条目 #10408</a> 会话评论 ×3<br><span class="muted">“Added the official **HunyuanImage-3.0-Instruct-Distil direct-DiT IT2I …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10327" target="_blank">条目 #10327</a> 会话评论 ×2<br><span class="muted">“Implemented the remaining capacity/failure-path review items in `cb439…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">psv666</span><span class="count">50</span></div>
+        <ul>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">PR #10808</a> 行内评论<br><span class="muted">“Thanks for the detailed repro. `170056192ef0` closes a shutdown orderi…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10152" target="_blank">PR #10152</a> 行内评论 ×12<br><span class="muted">“Addressed in 684f637de. The two existing verbatim-reading parameters n…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">PR #10808</a> 会话评论 ×3<br><span class="muted">“@amy-why-3459 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10152" target="_blank">PR #10152</a> 会话评论 ×3<br><span class="muted">“Addressed [the review](https://github.com/vllm-project/vllm-omni/pull/…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank">PR #10631</a> 会话评论 ×2<br><span class="muted">“@natureofnature @amy-why-3459 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10701" target="_blank">PR #10701</a> 会话评论<br><span class="muted">“@yenuo26 please add ready lable and auto merged, main has merged this”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank">PR #10626</a> 会话评论 ×4<br><span class="muted">“@yenuo26 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10164" target="_blank">条目 #10164</a> 会话评论<br><span class="muted">“Evidence supports closing this CI incident as **sporadic / not current…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10626" target="_blank">PR #10626</a> 行内评论 ×2<br><span class="muted">“Addressed in `1402087a4603`. OmniInteract now carries the VAD error co…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10631" target="_blank">PR #10631</a> 行内评论<br><span class="muted">“fixed”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10521" target="_blank">条目 #10521</a> 会话评论<br><span class="muted">“Reviewed head: `e91692758e440df348016bc4b823c5ca9b6250e2` [P1] Do not …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10306" target="_blank">条目 #10306</a> 会话评论<br><span class="muted">“The complete [H100 job log for build #19551](https://buildkite.com/vll…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10037" target="_blank">条目 #10037</a> 会话评论<br><span class="muted">“# Rescope: the Thinker decode regression is resolved; one multimodal m…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/9258" target="_blank">条目 #9258</a> 会话评论 ×2<br><span class="muted">“The CI-profile retest now passes on 3 × A100-SXM4-80GB after preparing…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/6984" target="_blank">条目 #6984</a> 会话评论<br><span class="muted">“sry,I couldn’t reproduce the reported output degradation in the availa…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10539" target="_blank">PR #10539</a> 会话评论<br><span class="muted">“@amy-why-3459 @natureofnature @tzhouam PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9586" target="_blank">条目 #9586</a> 会话评论<br><span class="muted">“Validated the current head `98b5ce6bc7411e844d916d3e0fcde5fae302d2fc` …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10499" target="_blank">PR #10499</a> 会话评论<br><span class="muted">“@amy-why-3459 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10491" target="_blank">条目 #10491</a> 会话评论 ×2<br><span class="muted">“@natureofnature @amy-why-3459 @Gaohan123 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10414" target="_blank">条目 #10414</a> 会话评论<br><span class="muted">“Why isn’t the public module tested with the “nightly label”?”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10321" target="_blank">条目 #10321</a> 行内评论<br><span class="muted">“Moved the duplex acceptance test to L4 in 21e1b99b9c80aa50e4723d2663c0…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10321" target="_blank">条目 #10321</a> 会话评论 ×4<br><span class="muted">“Verified at `c6fe57d06` on a 1×H200 node and found no change needed be…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10455" target="_blank">PR #10455</a> 会话评论<br><span class="muted">“@yenuo26 @amy-why-3459 @natureofnature PTAL”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9960" target="_blank">PR #9960</a> 行内评论 ×2<br><span class="muted">“Fixed in [5393d066a](https://github.com/vllm-project/vllm-omni/commit/…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">zengchuang-hw</span><span class="count">12</span></div>
+        <ul>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10775" target="_blank">PR #10775</a> 会话评论<br><span class="muted">“@Gaohan123 PTAL, cherry-pick”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10756" target="_blank">PR #10756</a> 会话评论<br><span class="muted">“@Bounty-hunter PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank">PR #10669</a> 会话评论 ×3<br><span class="muted">“Two changes requested. Reviewed at [`ce8896f`](https://github.com/vllm…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10527" target="_blank">条目 #10527</a> 会话评论 ×2<br><span class="muted">“Suggest connecting this to #6496 and the M1 frontend in #6515, with fo…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10509" target="_blank">条目 #10509</a> 会话评论<br><span class="muted">“@yenuo26”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10306" target="_blank">条目 #10306</a> 会话评论<br><span class="muted">“@yenuo26”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10114" target="_blank">条目 #10114</a> 会话评论<br><span class="muted">“#10815 solved this for v0.34.0,”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/9737" target="_blank">条目 #9737</a> 会话评论<br><span class="muted">“I traced this to the standalone MOSS reference-audio codec loaded by t…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/8912" target="_blank">条目 #8912</a> 会话评论<br><span class="muted">“@psv666 PTAL”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">amy-why-3459</span><span class="count">188</span></div>
+        <ul>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">PR #10461</a> 会话评论 ×5<br><span class="muted">“Seed-TTS C16 validation completed on 2026-11-18. Performance and quali…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">PR #10461</a> 行内评论 ×4<br><span class="muted">“Confirmed and fixed in f2ed7d7441c6fc686cf615cce65ac6ec6c86c240. The p…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8316" target="_blank">条目 #8316</a> 行内评论<br><span class="muted">“This import inverts the previous layering: the LAYA model class now de…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10766" target="_blank">条目 #10766</a> 行内评论 ×5<br><span class="muted">“This table links to `recipes/cosmos3/Cosmos3-Nano-Sim-Transfer.md`, bu…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10552" target="_blank">条目 #10552</a> 行内评论 ×5<br><span class="muted">“`extract_finished_tool_calls` mints a fresh `call_{uuid4().hex}` on ev…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9164" target="_blank">条目 #9164</a> 行内评论 ×3<br><span class="muted">“`_matches_frame_segments` calls `torch.equal` on the prompt tail for e…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10768" target="_blank">条目 #10768</a> 行内评论<br><span class="muted">“The PR description reports that with `--data-parallel-size 2 --enable-…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10366" target="_blank">条目 #10366</a> 行内评论 ×10<br><span class="muted">“`parent_request_id` is written here (and on the child in `fork_stage_r…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">PR #10890</a> 行内评论 ×6<br><span class="muted">“Confirmed. The previous ASR handoff flattened retained frames into the…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">PR #10886</a> 行内评论 ×2<br><span class="muted">“This separator (and the three offload table separators later in this f…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10759" target="_blank">条目 #10759</a> 行内评论<br><span class="muted">“`test_qwen3_tts_h100_throughput_gates_stable_metrics_only` reads `test…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10173" target="_blank">条目 #10173</a> 行内评论 ×2<br><span class="muted">“This release of the history snapshot and playback entry for a non-comm…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank">PR #10902</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">PR #10890</a> 会话评论 ×2<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9498" target="_blank">条目 #9498</a> 行内评论 ×5<br><span class="muted">“The merge now applies the same platform connector override twice: `_me…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9634" target="_blank">条目 #9634</a> 行内评论 ×5<br><span class="muted">“`StagePoolDiffusionClient` is a plain `Protocol` (— `vllm_omni/engine/…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10888" target="_blank">PR #10888</a> 会话评论<br><span class="muted">“Rechecked [the review](https://github.com/vllm-project/vllm-omni/pull/…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">条目 #10808</a> 行内评论<br><span class="muted">“Confirmed: on `7ee4db9491a9`, I reproduced exactly the same seven fail…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8445" target="_blank">条目 #8445</a> 行内评论<br><span class="muted">“This early `resolve_continuation` now uses `getattr(getattr(self, &quot;od_…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10022" target="_blank">条目 #10022</a> 行内评论 ×2<br><span class="muted">“This deletion of `codec_graph_frame_sizes: [8, 33]` (and the matching …”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10800" target="_blank">PR #10800</a> 行内评论 ×2<br><span class="muted">“Fixed in 5b338ce4f219b953a5eb16d4dfb3550e5e0fbcc9. Removed `@pytest.ma…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">PR #10792</a> 行内评论 ×4<br><span class="muted">“Fixed in 2736f90571. `tts_yue2_weekly` now includes all three shared r…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10730" target="_blank">条目 #10730</a> 行内评论<br><span class="muted">“Non-blocking: after a successful split this method pops only `lora_A`/…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10902" target="_blank">PR #10902</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“## Review of `0d8e72ec6516648e9f2bc4e6b0d27ae7165bb52a` This is an ini…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10890" target="_blank">PR #10890</a> 提交正式评审（COMMENTED） ×5<br><span class="muted">“Thanks for pinning this to the missing conversation boundary after a c…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank">PR #10889</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10889" target="_blank">PR #10889</a> 提交正式评审（COMMENTED） ×4<br><span class="muted">“Review of `ecc966cd308b` (mixed-length Qwen-Image-2.1 image RoPE on a …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">PR #10886</a> 会话评论 ×2<br><span class="muted">“@tzhouam @Gaohan123 PTAL”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10886" target="_blank">PR #10886</a> 提交正式评审（COMMENTED）<br><span class="muted">“This restores LingBot Video T2I admission by using the existing `Diffu…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10873" target="_blank">PR #10873</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank">PR #10795</a> 会话评论 ×2<br><span class="muted">“@yenuo26 @FayeSpica PTAL”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10795" target="_blank">PR #10795</a> 行内评论<br><span class="muted">“I checked this on `d2c9b2e6efa956fd08529c6b24e9efbb22bdd7af`. The zero…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">PR #10792</a> 会话评论 ×3<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10792" target="_blank">PR #10792</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“Thanks for the V2 port. Putting YuE2-specific behavior in `Yue2ModelSt…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10721" target="_blank">PR #10721</a> 会话评论 ×2<br><span class="muted">“Addressed all three findings from the local review of `5c81baa7681c` i…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10709" target="_blank">PR #10709</a> 会话评论<br><span class="muted">“Synced the CI fix from #9693 (`86c716d62dd1e603eba082478f684e8d43316c4…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">PR #10439</a> 会话评论 ×2<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">PR #10439</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“Reviewed commit `6e9f813578e0b85c47eaa1056da7f827a3cbb427` (fixes #103…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">PR #10439</a> 行内评论 ×2<br><span class="muted">“`perf_chunk_from_buffer` only reads `model_intermediate_buffer[&quot;duplex…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10863" target="_blank">条目 #10863</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10817" target="_blank">条目 #10817</a> 会话评论<br><span class="muted">“No blocking code findings in [c6d384c09711](https://github.com/vllm-pr…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">条目 #10808</a> 会话评论<br><span class="muted">“Reviewed commit [75d719b3e92b](https://github.com/vllm-project/vllm-om…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10808" target="_blank">条目 #10808</a> 提交正式评审（COMMENTED） ×5<br><span class="muted">“Thanks for closing the in-flight generate() shutdown gap left by #9122…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10778" target="_blank">条目 #10778</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10768" target="_blank">条目 #10768</a> 提交正式评审（COMMENTED） ×4<br><span class="muted">“Thanks for the ping. I reviewed the implementation on `0b4058d2b` (bat…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10766" target="_blank">条目 #10766</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“This PR adds Cosmos3-Nano-Sim-Transfer (dense full-history and paired …”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10759" target="_blank">条目 #10759</a> 提交正式评审（COMMENTED） ×6<br><span class="muted">“Thanks for combining the NIGHTLY software repairs on one head (`938f24…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10754" target="_blank">条目 #10754</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10730" target="_blank">条目 #10730</a> 提交正式评审（COMMENTED）<br><span class="muted">“Thanks for the packed `img_mlp.gate_up` fix and the regression tests. …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10722" target="_blank">条目 #10722</a> 会话评论<br><span class="muted">“**[P2] Preserve conversion of flattened `lora_unet_` paths with A/B we…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10719" target="_blank">条目 #10719</a> 会话评论<br><span class="muted">“Automated Codex review of `ea891b247490cd99ec0c69f3c710db18aaa728f6` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank">条目 #10714</a> 会话评论<br><span class="muted">“Reviewed commit `c95d8ba9b179a7fa61d67bdc8b028a3017e9cc11`. **[P2] Res…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10708" target="_blank">条目 #10708</a> 会话评论<br><span class="muted">“Automated Codex review of `6051645190ccb272f85ae495cd42ac5b56c87c54` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10703" target="_blank">条目 #10703</a> 会话评论 ×2<br><span class="muted">“Automated Codex review of `819c7353113201e83181abbc7e1f2be2bfa9905f` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10702" target="_blank">条目 #10702</a> 会话评论<br><span class="muted">“Automated Codex review of `54f322b7a5b1e78183141f06fd607de24d27b97b` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10694" target="_blank">条目 #10694</a> 会话评论<br><span class="muted">“Reviewed `ba10d992bff062252277b19715f8accfafcfec2b`. No blocking corre…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">条目 #10692</a> 会话评论<br><span class="muted">“Automated Codex review of `7cdd964338f7ec0ab3deb80a760036cc76bc4d29` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10675" target="_blank">条目 #10675</a> 会话评论<br><span class="muted">“Automated Codex review of `2e32367d4d34d6e3af2041535551a4cb908fa8dc` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10669" target="_blank">条目 #10669</a> 会话评论<br><span class="muted">“Reviewed at [`8d1b2b597e92`](https://github.com/vllm-project/vllm-omni…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10622" target="_blank">条目 #10622</a> 会话评论<br><span class="muted">“Reviewed `52e1175341155b8e71f8ae44b7c8578a3fa674c5` against `2e3ad0a4f…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10617" target="_blank">条目 #10617</a> 会话评论<br><span class="muted">“Automated Codex review of `1aaccf76c79f5952fa02a8960472012e4aef5dde` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10552" target="_blank">条目 #10552</a> 会话评论<br><span class="muted">“Automated Codex review of `cfc0a624b5f5782234ff37b334541c0c3e9f7bae` (…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10552" target="_blank">条目 #10552</a> 提交正式评审（COMMENTED） ×6<br><span class="muted">“Reviewed the AURA 2.0 duplex core: `AuraDuplexPlugin`, the two-token l…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">条目 #10546</a> 会话评论<br><span class="muted">“@amy-why-3459”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10527" target="_blank">条目 #10527</a> 会话评论<br><span class="muted">“Please connect this RFC to #9799, which already implements much of the…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10520" target="_blank">条目 #10520</a> 会话评论<br><span class="muted">“Automated Codex review of `6f117f6f6328a03b52c98980e45d871ee0aa64ef` (…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10495" target="_blank">条目 #10495</a> 会话评论<br><span class="muted">“@yenuo26 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10443" target="_blank">条目 #10443</a> 会话评论 ×2<br><span class="muted">“Automated Codex review of `8bd5ed6eb0d43abc3b3ef0723d43db8aa44b794d` (…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/8316" target="_blank">条目 #8316</a> 提交正式评审（COMMENTED）<br><span class="muted">“Incremental review of unique commits after the last reviewed plugin-ro…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9164" target="_blank">条目 #9164</a> 提交正式评审（COMMENTED） ×4<br><span class="muted">“Incremental review of `50c4cd5fbe03..a26b0db24adb` (single commit &quot;[Pe…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10366" target="_blank">条目 #10366</a> 会话评论<br><span class="muted">“Automated Codex review of `4925a3854641462b4010e4cb3ca500ca8d19e02a` (…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10366" target="_blank">条目 #10366</a> 提交正式评审（COMMENTED） ×14<br><span class="muted">“Thanks for the port. I focused on the shared duplex engine hooks, the …”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10173" target="_blank">条目 #10173</a> 提交正式评审（COMMENTED）<br><span class="muted">“Incremental review of `f7988919..99f8c565` (new commit `da031054` &quot;Pre…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9498" target="_blank">条目 #9498</a> 提交正式评审（COMMENTED） ×4<br><span class="muted">“Incremental review of `c32d185514ac..c80a1256c3bb` (two commits: &quot;[Fix…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9634" target="_blank">条目 #9634</a> 提交正式评审（COMMENTED） ×4<br><span class="muted">“Thanks for the follow-up on `5aa0478c..108b1813`. The multi-DiT reject…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/8445" target="_blank">条目 #8445</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“Thanks for merging main through 63e68b0a. This is an incremental revie…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10022" target="_blank">条目 #10022</a> 提交正式评审（COMMENTED） ×5<br><span class="muted">“Incremental review of `0e6e0e2102ea..f4c4b66d0f29` (cherry-picks of `6…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">Bounty-hunter</span><span class="count">33</span></div>
+        <ul>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9634" target="_blank">条目 #9634</a> 行内评论 ×2<br><span class="muted">“**[P2] Add the required test level marker** This module only has the C…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10542" target="_blank">条目 #10542</a> 会话评论<br><span class="muted">“resolve conflict”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10734" target="_blank">条目 #10734</a> 会话评论<br><span class="muted">“### Summary This adds opt-in, exact-resolution Helios VAE startup warm…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10219" target="_blank">条目 #10219</a> 会话评论<br><span class="muted">“We were unable to reproduce the issue. Additional error logging has be…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10736" target="_blank">条目 #10736</a> 会话评论<br><span class="muted">“&lt;!-- omni-manual-review:10736:c53af3263d0cacd0b3e6824af580257c23b1379f…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10429" target="_blank">条目 #10429</a> 会话评论<br><span class="muted">“Cannot run on a single H100 80 GB: the 29B DiT (~55 GiB in bf16) plus …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10643" target="_blank">条目 #10643</a> 会话评论<br><span class="muted">“https://github.com/vllm-project/vllm-omni/pull/10092”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10092" target="_blank">PR #10092</a> 会话评论 ×4<br><span class="muted">“Follow-up to [the incremental review](https://github.com/vllm-project/…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">条目 #10692</a> 行内评论<br><span class="muted">“**[P2] Preserve the native token history when an AR request resumes** …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9382" target="_blank">条目 #9382</a> 会话评论 ×2<br><span class="muted">“&gt; LGTM. Please resolve the merge conflicts and run the HunyuanImage3 I…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10408" target="_blank">条目 #10408</a> 会话评论<br><span class="muted">“Since the latest version now uses Model Runner V2 throughout, please r…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10260" target="_blank">条目 #10260</a> 会话评论<br><span class="muted">“Could you also run the AR + DiT accuracy test (`test_image_to_image_al…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10448" target="_blank">Issue #10448</a> 会话评论<br><span class="muted">“cc @wangqiankun13 — please take a look at this HCMS-inspired USP/Ulyss…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10446" target="_blank">Issue #10446</a> 会话评论<br><span class="muted">“@BLANKETusers Could you take the lead on the quick feasibility and ben…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10408" target="_blank">条目 #10408</a> 行内评论<br><span class="muted">“[P2] Preserve the existing CUDA pixel-accuracy and LoRA coverage This …”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10736" target="_blank">条目 #10736</a> 提交正式评审（COMMENTED） ×3<br><span class="muted">“&lt;!-- omni-formal-review:10736:5fb64593f47554be2358c25949e8ee9fe746a7df…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10692" target="_blank">条目 #10692</a> 提交正式评审（APPROVED）<br><span class="muted">“LGTM”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10542" target="_blank">条目 #10542</a> 提交正式评审（COMMENTED）<br><span class="muted">“Static review of 4bbf72392f47d0dd81d0a53d3fe5a5902b56a453 found one co…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10542" target="_blank">条目 #10542</a> 行内评论<br><span class="muted">“[P2] Update the existing CPU buffer test for this constructor `tests/p…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10408" target="_blank">条目 #10408</a> 提交正式评审（APPROVED）<br><span class="muted">“LGTM”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10260" target="_blank">条目 #10260</a> 提交正式评审（APPROVED）<br><span class="muted">“LGTM”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9634" target="_blank">条目 #9634</a> 提交正式评审（COMMENTED） ×3<br><span class="muted">“### Summary Architecture review at `5aa0478c72995a5733222e2b0431e8f91d…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9382" target="_blank">条目 #9382</a> 提交正式评审（COMMENTED） ×2<br><span class="muted">“LGTM. Please resolve the merge conflicts and run the HunyuanImage3 IT2…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">y-null</span><span class="count">55</span></div>
+        <ul>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10443" target="_blank">PR #10443</a> 行内评论 ×4<br><span class="muted">“The reviewed head already filtered the drained notifications against l…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank">PR #10647</a> 行内评论 ×8<br><span class="muted">“Fixed in 8dd464a8d. The session now records the consumed (request_id, …”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10751" target="_blank">PR #10751</a> 行内评论<br><span class="muted">“Thanks for the careful review and for flagging these edge cases!”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10443" target="_blank">PR #10443</a> 会话评论 ×8<br><span class="muted">“@amy-why-3459 @YuDeng0102 PTAL”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank">PR #10738</a> 行内评论 ×2<br><span class="muted">“Thanks for catching this, @Gaohan123. Fixed in [cf34e2a97](https://git…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10647" target="_blank">PR #10647</a> 会话评论 ×2<br><span class="muted">“@hsliuustc0106 Fixed in 67c355fc5: the temporary tracing implementatio…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9697" target="_blank">条目 #9697</a> 会话评论<br><span class="muted">“I ran a controlled before/after comparison using the text pattern from…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10706" target="_blank">PR #10706</a> 会话评论 ×4<br><span class="muted">“In response to [the ordering finding](https://github.com/vllm-project/…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10738" target="_blank">PR #10738</a> 会话评论 ×2<br><span class="muted">“@yenuo26 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10000" target="_blank">条目 #10000</a> 会话评论 ×2<br><span class="muted">“LGTM. One non-blocking suggestion: the serving numbers in the descript…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10714" target="_blank">PR #10714</a> 会话评论<br><span class="muted">“In response to [the review](https://github.com/vllm-project/vllm-omni/…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">条目 #10461</a> 行内评论 ×2<br><span class="muted">“[P2] Reconcile the exact collection count with GPU-visible collection …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10330" target="_blank">条目 #10330</a> 会话评论<br><span class="muted">“@yezhi0312 LGTM. My previous review comments have been addressed. Upst…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">PR #10546</a> 会话评论 ×3<br><span class="muted">“@amy-why-3459 Thanks for the careful review — both points were correct…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/9795" target="_blank">条目 #9795</a> 会话评论<br><span class="muted">“Thanks @RongHuang14 for claiming the Higgs Audio v3 Talker/CUDA (MRv2)…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10546" target="_blank">PR #10546</a> 行内评论 ×3<br><span class="muted">“You&#39;re right — the slice dropped the first $N$ seconds instead of keep…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10330" target="_blank">条目 #10330</a> 行内评论 ×2<br><span class="muted">“If the benchmarks confirm a performance gain and the numerical regress…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10434" target="_blank">PR #10434</a> 会话评论 ×2<br><span class="muted">“I added #10439&#39;s metadata-only guard and its regression in 9de9e799d7a…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10439" target="_blank">条目 #10439</a> 会话评论<br><span class="muted">“Thanks for the metadata-only guard. I incorporated it and the associat…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10435" target="_blank">PR #10435</a> 会话评论<br><span class="muted">“Thanks for the review. The paired Seed-TTS English check on dual 910B3…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10434" target="_blank">PR #10434</a> 行内评论<br><span class="muted">“Thanks for catching the implicit mapping assumption. The original pref…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10347" target="_blank">条目 #10347</a> 会话评论<br><span class="muted">“#10319”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10461" target="_blank">条目 #10461</a> 提交正式评审（COMMENTED）<br><span class="muted">“Reviewed commit `297056c1676404b63c5dc721fc10c12b25469c2f`. These two …”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10330" target="_blank">条目 #10330</a> 提交正式评审（COMMENTED）<br><span class="muted">“Two suggestions on numerical regression coverage and the deployment de…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">Dong1017</span><span class="count">68</span></div>
+        <ul>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10970" target="_blank">条目 #10970</a> 行内评论<br><span class="muted">“Two benchmark processes using the same HF cache and dataset can both m…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10960" target="_blank">条目 #10960</a> 行内评论<br><span class="muted">“Could we keep the TTFT/TTFP source and origin assertions in this share…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10955" target="_blank">条目 #10955</a> 行内评论<br><span class="muted">“Could we bound `listen_top_k` during session setup? This check accepts…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10931" target="_blank">条目 #10931</a> 行内评论<br><span class="muted">“**[P2] Keep forced release when the native CUDA allocator has a proces…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10934" target="_blank">条目 #10934</a> 行内评论<br><span class="muted">“With `text_encoder_tp_size &gt; 1`, a nonzero encoder rank can catch a fo…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10918" target="_blank">条目 #10918</a> 行内评论<br><span class="muted">“**TP4 + USP2 workaround evidence.** [#10645](https://github.com/vllm-p…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10916" target="_blank">条目 #10916</a> 行内评论<br><span class="muted">“[P2] Apply the public output modalities after merging template kwargs …”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10915" target="_blank">条目 #10915</a> 行内评论<br><span class="muted">“**[P2] Keep GLM-TTS sampling cutoffs independent of batch composition*…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9813" target="_blank">条目 #9813</a> 行内评论<br><span class="muted">“**[P2] Reject incompatible request-time MoE adapters before wrapping t…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10911" target="_blank">条目 #10911</a> 行内评论<br><span class="muted">“**[P2] Check the weight-stack conflict before initializing the device*…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10861" target="_blank">条目 #10861</a> 行内评论 ×2<br><span class="muted">“### [P2] Preserve raw video and audio for offline requests This defaul…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10853" target="_blank">PR #10853</a> 会话评论<br><span class="muted">“## CI triage All three failing checks are unrelated to the changes in …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10790" target="_blank">PR #10790</a> 会话评论 ×2<br><span class="muted">“The `buildkite/vllm-omni` failure is an environment-side CUDA OOM, not…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10789" target="_blank">PR #10789</a> 会话评论<br><span class="muted">“@amy-why-3459 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10776" target="_blank">PR #10776</a> 会话评论 ×2<br><span class="muted">“Self-review of `00403e8c` (backport of #9957 / `48952749` onto `releas…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10715" target="_blank">PR #10715</a> 会话评论<br><span class="muted">“Self-review with host-side verification (head `ed489e86`): What I chec…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10633" target="_blank">PR #10633</a> 会话评论 ×2<br><span class="muted">“### CI failures this change addresses The `test_rope_shim_constructs_s…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank">PR #10581</a> 会话评论<br><span class="muted">“Verification notes for the two follow-up commits (`a2740ffc8`, `563f0b…”</span></li>
+          <li><span class="k k2">行内</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10581" target="_blank">PR #10581</a> 行内评论<br><span class="muted">“Done in 563f0b178: the helper now returns the wrapper itself, and the …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10433" target="_blank">PR #10433</a> 会话评论 ×5<br><span class="muted">“@amy-why-3459 @yenuo26 PTAL”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10970" target="_blank">条目 #10970</a> 提交正式评审（COMMENTED）<br><span class="muted">“One cache concurrency issue found during static review with Codex assi…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10960" target="_blank">条目 #10960</a> 提交正式评审（COMMENTED）<br><span class="muted">“One test-coverage issue found in static review with Codex assistance.”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10955" target="_blank">条目 #10955</a> 提交正式评审（COMMENTED）<br><span class="muted">“One input-validation finding from static review. I used Codex to assis…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10934" target="_blank">条目 #10934</a> 提交正式评审（COMMENTED）<br><span class="muted">“One issue in the multi-rank text encoder path. Reviewed statically wit…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10931" target="_blank">条目 #10931</a> 提交正式评审（COMMENTED）<br><span class="muted">“One default-policy regression from the allocator budget cases in the P…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10918" target="_blank">条目 #10918</a> 提交正式评审（COMMENTED）<br><span class="muted">“Codex assisted with this static review.”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10916" target="_blank">条目 #10916</a> 提交正式评审（COMMENTED）<br><span class="muted">“Codex assisted with this static review.”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10915" target="_blank">条目 #10915</a> 提交正式评审（COMMENTED）<br><span class="muted">“Static review of the ROCm MRv2 sampler path with Codex assistance.”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10911" target="_blank">条目 #10911</a> 提交正式评审（COMMENTED）<br><span class="muted">“Codex assisted with this static review.”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10868" target="_blank">条目 #10868</a> 会话评论<br><span class="muted">“&lt;!-- always-on-bot:v1 --&gt; _Posted by Dong-bot, an automated agent acti…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/10861" target="_blank">条目 #10861</a> 提交正式评审（COMMENTED）<br><span class="muted">“The offline raw-output fix is in place. I found one separate request-v…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10842" target="_blank">条目 #10842</a> 会话评论<br><span class="muted">“&lt;!-- always-on-bot:v1 --&gt; _Posted by Dong-bot, an automated agent acti…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10798" target="_blank">条目 #10798</a> 会话评论<br><span class="muted">“&lt;!-- always-on-bot:v1 --&gt; _Posted by Dong-bot, an automated agent acti…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10496" target="_blank">条目 #10496</a> 会话评论<br><span class="muted">“#9894 #7100 also show this problem”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10473" target="_blank">条目 #10473</a> 会话评论<br><span class="muted">“&lt;!-- always-on-bot:v1 --&gt; _Posted by Dong-bot, an automated agent acti…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10460" target="_blank">条目 #10460</a> 会话评论<br><span class="muted">“Independent verification of #10473 against this issue, on A2-class har…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10141" target="_blank">条目 #10141</a> 会话评论<br><span class="muted">“@amy-why-3459 @david6666666 @Bounty-hunter this pr need your help to r…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10074" target="_blank">PR #10074</a> 会话评论 ×2<br><span class="muted">“End-to-end validation of the affected H3 disaggregated deployment on t…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9957" target="_blank">PR #9957</a> 会话评论 ×4<br><span class="muted">“@amy-why-3459 @yenuo26 could you take a look when you have time? This …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9955" target="_blank">PR #9955</a> 会话评论 ×2<br><span class="muted">“Self-review of `938740b4` (docs-only), plus a follow-up dedup commit `…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9894" target="_blank">PR #9894</a> 会话评论 ×4<br><span class="muted">“@amy-why-3459 @yenuo26 can you give some suggestions”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9893" target="_blank">条目 #9893</a> 会话评论 ×2<br><span class="muted">“Branch update while the PR waits for a non-draft slot under the accoun…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/9891" target="_blank">PR #9891</a> 会话评论<br><span class="muted">“@amy-why-3459 could you take another look when you have time? Status s…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/9814" target="_blank">条目 #9814</a> 会话评论<br><span class="muted">“**Every branch and every published A5 image after v0.28.0 already carr…”</span></li>
+          <li><span class="k k3">评审</span> 对 <a href="https://github.com/vllm-project/vllm-omni/pull/9813" target="_blank">条目 #9813</a> 提交正式评审（COMMENTED）<br><span class="muted">“Codex assisted with this static review.”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/9286" target="_blank">条目 #9286</a> 会话评论<br><span class="muted">“Follow-up with hardware measurements on the post4-vs-post7 question: t…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8738" target="_blank">PR #8738</a> 会话评论<br><span class="muted">“CI attribution for head `412a9bec` (read-only: existing logs only, no …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8728" target="_blank">条目 #8728</a> 会话评论<br><span class="muted">“Confirming the question from https://github.com/vllm-project/vllm-omni…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8677" target="_blank">条目 #8677</a> 会话评论<br><span class="muted">“&lt;!-- always-on-bot:v1 --&gt; _Posted by Dong-bot, an automated agent acti…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8632" target="_blank">条目 #8632</a> 会话评论<br><span class="muted">“@amy-why-3459 — requesting your review for `b96e085c`: this generalize…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8617" target="_blank">条目 #8617</a> 会话评论<br><span class="muted">“@david6666666 @amy-why-3459 — requesting your review for `f0e435c3`: t…”</span></li>
+        </ul>
+      </div>
+      <div class="cmt-card">
+        <div class="head"><span class="who">wangqiankun13</span><span class="count">13</span></div>
+        <ul>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10804" target="_blank">PR #10804</a> 会话评论<br><span class="muted">“@zengchuang-hw @Bounty-hunter PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10376" target="_blank">条目 #10376</a> 会话评论 ×2<br><span class="muted">“Reviewed and locally validated head `cc6cd3e07b1e7547ff5a8a735a34b5880…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/8657" target="_blank">条目 #8657</a> 会话评论 ×3<br><span class="muted">“@jeffaa729 Hello, are you still tracking this PR? If so, I suggest doc…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10260" target="_blank">条目 #10260</a> 会话评论<br><span class="muted">“&gt; Could you also run the AR + DiT accuracy test (`test_image_to_image_…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10451" target="_blank">PR #10451</a> 会话评论<br><span class="muted">“@Bounty-hunter @yenuo26 PTAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/pull/10431" target="_blank">PR #10431</a> 会话评论<br><span class="muted">“@Bounty-hunter @AbelSara PLAL”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10238" target="_blank">条目 #10238</a> 会话评论<br><span class="muted">“Reproduced the same failure on current main and isolated a cause in th…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10448" target="_blank">条目 #10448</a> 会话评论<br><span class="muted">“&gt; cc [@wangqiankun13](https://github.com/wangqiankun13) — please take …”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/10374" target="_blank">条目 #10374</a> 会话评论<br><span class="muted">“We independently reproduced this on `main@8f6c00733081d9bbfb50810621de…”</span></li>
+          <li><span class="k k1">会话</span> <a href="https://github.com/vllm-project/vllm-omni/issues/8750" target="_blank">条目 #8750</a> 会话评论<br><span class="muted">“@Cancerhzc 您好，请问时间线是这样吗： - 您先使用vllm/vllm-omni:qwen-image21镜像，精度正常，但遇到O…”</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>统计方法</h2>
+    <ul class="method">
+      <li>统计窗口为滚动 168 小时（周报：过去 7×24 小时）：2026-11-16 08:00 至 2026-11-23 08:00，北京时间。</li>
+      <li>数据来源：GitHub Search API（author / created / merged / commenter 多条件）+ REST 明细接口（代码量、状态、时长）+ Events 流水三路交叉验证，评论按 URL 去重。</li>
+      <li>「代码量」为 PR 的 additions / deletions 行数；总览表「代码量」列为该成员窗口内所有 PR 之和。</li>
+      <li>「Open 时长」= 扫描时间 − PR 创建时间（仍在 open 状态）；窗口内已合并/关闭的为创建至合并/关闭的时长。</li>
+      <li>评论口径：Issue / PR 会话评论、PR 行内代码评论（review comment）、带正文的正式评审（review）；纯 approve 不计。</li>
+      <li>评分规格：合入 PR（新增+删除 ≥500 行）5 分/个；合入 PR（&lt;500 行）3 分/个；新增 PR 2 分/个；Issue 1 分/个；Comment 1 分/条。成员总览按个人总得分从高到低排序（同分按名单顺序）。</li>
+    </ul>
+  </section>
+
+  <footer>InferMatrix深圳开发组 · vllm-project/vllm-omni 贡献周报 · 生成于 2026-11-23 08:00 · 原始数据：report.json</footer>
+</div>
+</body>
+</html>

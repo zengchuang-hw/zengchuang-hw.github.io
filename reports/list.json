@@ -1,5 +1,11 @@
 [
   {
+    "file": "reports/vllm-omni-open-pr-2026-12-30.html",
+    "type": "pr-analysis",
+    "date": "2026-12-30",
+    "label": "12/30 未合入 PR 分析"
+  },
+  {
     "file": "reports/weekly-2026-11-23.html",
     "type": "weekly",
     "date": "2026-11-23",
